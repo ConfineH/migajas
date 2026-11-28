@@ -86,6 +86,26 @@ export function resolveOnboardingRegionId(input: {
   return resolveRegionIdFromOnboarding(input.state ?? null);
 }
 
+/**
+ * Which country the course, catalog, and guide should use.
+ *
+ * The account profile wins when it names a region we ship. That row is the
+ * durable choice of a signed-in person. A missing or contradictory onboarding
+ * cookie must not switch them between 10 g and 15 g per ration.
+ *
+ * An anonymous visitor has no profile. Their cookie is the only choice, and
+ * a legacy country label still counts. With neither source, the default is
+ * Spain, and nothing is written to an account.
+ */
+export function resolveActiveRegionId(input: {
+  accountRegionId?: string | null;
+  onboarding?: { regionId?: string; country?: string } | null;
+}): string {
+  const account = regionIdFromQuery(input.accountRegionId);
+  if (account) return account;
+  return resolveRegionIdFromOnboarding(input.onboarding ?? null);
+}
+
 /** Link a professional shares. Uses their account country. */
 export function recommendCourseUrl(siteUrl: string, regionId: string): string {
   const origin = siteUrl.trim().replace(/\/$/, "");
