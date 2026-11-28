@@ -2,7 +2,7 @@ import { AppNavBar } from "@/components/AppNavBar";
 import { CatalogClient } from "@/components/CatalogClient";
 import { AppPageLayout } from "@/components/layout/AppPageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { getFoodsForCountry } from "@/lib/data/foods";
+import { getCatalogFoodsForCountry } from "@/lib/data/foods";
 import { enrichFoods } from "@/lib/domain/foods";
 import { formatExchangeRule } from "@/lib/domain/regions";
 import { requireFreeMode } from "@/lib/free-mode";
@@ -16,7 +16,7 @@ export default async function CatalogPage() {
   await requireFreeMode();
   const region = await getActiveRegion();
   const foods = enrichFoods(
-    getFoodsForCountry(region.foodCountry),
+    getCatalogFoodsForCountry(region.foodCountry),
     region.exchangeUnitG,
     region.id,
   );

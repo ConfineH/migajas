@@ -59,9 +59,9 @@ const EXPANDED_EXAM_SPECS: Record<
   { poolSize: number; questionsPerExam: number }
 > = {
   "nivel-1": { poolSize: 15, questionsPerExam: 5 },
-  "nivel-2": { poolSize: 12, questionsPerExam: 4 },
-  "nivel-3": { poolSize: 11, questionsPerExam: 4 },
-  "nivel-4": { poolSize: 14, questionsPerExam: 4 },
+  "nivel-2": { poolSize: 11, questionsPerExam: 4 },
+  "nivel-3": { poolSize: 9, questionsPerExam: 4 },
+  "nivel-4": { poolSize: 12, questionsPerExam: 4 },
   "nivel-5": { poolSize: 17, questionsPerExam: 6 },
 };
 
@@ -99,7 +99,7 @@ describe("pedagogical content phase C (ES refinamiento)", () => {
       expect(exam!.questionsPerExam).toBe(spec.questionsPerExam);
       for (const id of PHASE_C_EXERCISE_IDS) {
         const exercise = getExerciseById(id);
-        if (exercise?.levelId === levelId) {
+        if (exercise?.levelId === levelId && exercise.retired !== true) {
           expect(exam!.poolExerciseIds).toContain(id);
         }
       }
