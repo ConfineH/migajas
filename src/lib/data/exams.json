@@ -25,12 +25,11 @@
   {
     "levelId": "nivel-2",
     "title": "Examen — Nivel 2",
-    "description": "Cereales, tubérculos y legumbres. 4 preguntas sorteadas de un banco de 12.",
+    "description": "Cereales, tubérculos y legumbres. 4 preguntas sorteadas de un banco de 11.",
     "poolExerciseIds": [
       "ex-l2-1-rice-pasta-portions",
       "ex-l2-2-potato-sweet-potato",
       "ex-l2-3-label-rations",
-      "n2-ex4",
       "n2-ex5",
       "n2-ex6-legume-identify",
       "n2-ex7-label-rations",
@@ -45,33 +44,29 @@
   {
     "levelId": "nivel-3",
     "title": "Examen — Nivel 3",
-    "description": "Verduras y frutas avanzadas. 4 preguntas sorteadas de un banco de 11.",
+    "description": "Verduras y frutas avanzadas. 4 preguntas sorteadas de un banco de 9.",
     "poolExerciseIds": [
       "ex-l3-1-vegetable-carb-identify",
       "ex-l3-2-fruit-density-juice",
       "n3-ex3",
       "n3-ex4",
       "n3-ex5",
-      "n3-ex6",
       "n3-ex7",
       "n3-ex8",
       "n3-ex9",
-      "n3-ex10",
-      "n3-ex11"
+      "n3-ex10"
     ],
     "questionsPerExam": 4
   },
   {
     "levelId": "nivel-4",
     "title": "Examen — Nivel 4",
-    "description": "Platos mixtos, cocina española y comer fuera. 4 preguntas sorteadas de un banco de 14.",
+    "description": "Platos mixtos, cocina española y comer fuera. 4 preguntas sorteadas de un banco de 12.",
     "poolExerciseIds": [
       "ex-l4-1-mixed-plate-sum",
       "ex-l4-2-spanish-home-dishes",
       "ex-l4-3-tapas-bocadillo-pizza",
       "n4-ex4",
-      "n4-ex5",
-      "n4-ex6",
       "n4-ex7",
       "n4-ex8",
       "n4-ex9",

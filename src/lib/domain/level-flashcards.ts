@@ -1,3 +1,4 @@
+import { CATALOG_WITHHELD_FOOD_IDS } from "@/lib/data/foods";
 import { getExerciseById } from "./exercises";
 import type { EnrichedFoodItem, FoodItem } from "./foods";
 import { enrichFoodItem } from "./foods";
@@ -49,7 +50,7 @@ export function getEssentialFlashcardFoodIds(levelId: string): string[] {
   return uniqueFoodIds([
     ...collectLessonFoodIds(levelId),
     ...collectExamPoolFoodIds(levelId),
-  ]);
+  ]).filter((id) => !CATALOG_WITHHELD_FOOD_IDS.has(id));
 }
 
 export function buildLevelFlashcardDeck(levelId: string): LevelFlashcard[] {

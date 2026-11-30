@@ -2,7 +2,7 @@ import { AppNavBar } from "@/components/AppNavBar";
 import { AppPageLayout } from "@/components/layout/AppPageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ReferenceGuideClient } from "@/components/reference-guide/ReferenceGuideClient";
-import { getFoodsForCountry } from "@/lib/data/foods";
+import { getCatalogFoodsForCountry } from "@/lib/data/foods";
 import { getSourcesForRegion } from "@/lib/domain/content-sources";
 import { enrichFoods } from "@/lib/domain/foods";
 import { buildReferenceTips } from "@/lib/domain/reference-guide";
@@ -26,7 +26,7 @@ export default async function ReferenceGuidePage({ searchParams }: Props) {
     getFreeModeStatus(),
   ]);
   const foods = enrichFoods(
-    getFoodsForCountry(region.foodCountry),
+    getCatalogFoodsForCountry(region.foodCountry),
     region.exchangeUnitG,
     region.id,
   );
