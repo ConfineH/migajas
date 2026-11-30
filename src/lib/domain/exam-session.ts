@@ -1,8 +1,18 @@
+import { getExerciseById } from "@/lib/domain/exercises";
+
 export interface ExamSession {
   levelId: string;
   exerciseIds: string[];
   startedAt: string;
   inProgress: boolean;
+}
+
+/** Ids a new exam may draw. Retired prompts stay resolvable for an old session. */
+export function poolForNewExam(poolExerciseIds: string[]): string[] {
+  return [...new Set(poolExerciseIds)].filter((id) => {
+    const exercise = getExerciseById(id);
+    return exercise != null && exercise.retired !== true;
+  });
 }
 
 export function shuffleExerciseIds(
@@ -32,7 +42,11 @@ export function buildExamSession(
 ): ExamSession {
   return {
     levelId,
-    exerciseIds: shuffleExerciseIds(poolExerciseIds, questionsPerExam, random),
+    exerciseIds: shuffleExerciseIds(
+      poolForNewExam(poolExerciseIds),
+      questionsPerExam,
+      random,
+    ),
     startedAt: now(),
     inProgress: true,
   };

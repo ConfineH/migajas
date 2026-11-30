@@ -5,13 +5,13 @@ import {
   getFoodById,
   getFoodsForCountry,
 } from "@/lib/data/foods";
-import { buildExamSession } from "@/lib/domain/exam-session";
+import { buildExamSession, poolForNewExam } from "@/lib/domain/exam-session";
 import {
   getExerciseById,
   getExercisesForLevel,
 } from "@/lib/domain/exercises";
 import { getEssentialFlashcardFoodIds } from "@/lib/domain/level-flashcards";
-import { getExamForLevel } from "@/lib/domain/lessons";
+import { getAllLessons, getExamForLevel } from "@/lib/domain/lessons";
 import { completeLevel } from "@/lib/domain/progress";
 import {
   computeExamScoreFromAttempts,
@@ -68,6 +68,29 @@ describe("withheld catalog card and exam questions", () => {
       expect(() =>
         buildExamSession(levelId, exam.poolExerciseIds, exam.questionsPerExam, () => 0),
       ).not.toThrow();
+    }
+
+    const stalePool = [
+      "n2-ex4",
+      "n2-ex5",
+      "n2-ex8",
+      "n2-ex10",
+      "n2-ex12",
+    ];
+    const drawn = buildExamSession("nivel-2", stalePool, 4, () => 0);
+    expect(drawn.exerciseIds).not.toContain("n2-ex4");
+    expect(poolForNewExam(stalePool)).not.toContain("n2-ex4");
+
+    for (const lesson of getAllLessons()) {
+      for (const step of lesson.steps) {
+        if (step.type !== "practice" || !step.exerciseId) continue;
+        expect(WITHHELD_EXAM_IDS as readonly string[], lesson.id).not.toContain(
+          step.exerciseId,
+        );
+        expect(getExerciseById(step.exerciseId)?.retired, step.exerciseId).not.toBe(
+          true,
+        );
+      }
     }
   });
 
