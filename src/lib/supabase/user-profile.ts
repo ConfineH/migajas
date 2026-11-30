@@ -28,10 +28,13 @@ function toProfileRow(userId: string, profile: UserProfileUpsert) {
   };
 }
 
-export async function getUserProfile(
-  userId: string,
-): Promise<UserProfile | null> {
-  if (!isSupabaseConfigured()) return null;
+export type ProfileRead =
+  | { status: "ok"; profile: UserProfile }
+  | { status: "missing" }
+  | { status: "error" };
+
+export async function readUserProfile(userId: string): Promise<ProfileRead> {
+  if (!isSupabaseConfigured()) return { status: "missing" };
 
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -40,8 +43,16 @@ export async function getUserProfile(
     .eq("user_id", userId)
     .maybeSingle();
 
-  if (error || !data) return null;
-  return parseUserProfileRow(data);
+  if (error) return { status: "error" };
+  if (!data) return { status: "missing" };
+  return { status: "ok", profile: parseUserProfileRow(data) };
+}
+
+export async function getUserProfile(
+  userId: string,
+): Promise<UserProfile | null> {
+  const read = await readUserProfile(userId);
+  return read.status === "ok" ? read.profile : null;
 }
 
 export async function upsertUserProfile(

@@ -6,6 +6,8 @@ import {
   formatExchangeRule,
   regionIdFromQuery,
   recommendCourseUrl,
+  resolveActiveRegionAvailability,
+  resolveActiveRegionId,
   resolveOnboardingRegionId,
   resolveRegionIdFromOnboarding,
 } from "@/lib/domain/regions";
@@ -41,6 +43,77 @@ describe("resolveRegionIdFromOnboarding", () => {
 
   it("falls back to Spain", () => {
     expect(resolveRegionIdFromOnboarding(null)).toBe("es");
+  });
+});
+
+describe("resolveActiveRegionId", () => {
+  it("lets a signed-in account win over a contradictory cookie", () => {
+    expect(
+      resolveActiveRegionId({
+        accountRegionId: "do",
+        onboarding: { regionId: "es", country: "España" },
+      }),
+    ).toBe("do");
+    expect(
+      resolveActiveRegionId({
+        accountRegionId: "es",
+        onboarding: { regionId: "do" },
+      }),
+    ).toBe("es");
+  });
+
+  it("uses the cookie for an anonymous visitor", () => {
+    expect(
+      resolveActiveRegionId({
+        accountRegionId: null,
+        onboarding: { regionId: "do" },
+      }),
+    ).toBe("do");
+    expect(
+      resolveActiveRegionId({
+        onboarding: { country: "República Dominicana" },
+      }),
+    ).toBe("do");
+  });
+
+  it("uses the cookie when a session has no profile yet", () => {
+    expect(
+      resolveActiveRegionId({
+        accountRegionId: null,
+        onboarding: { regionId: "do" },
+      }),
+    ).toBe("do");
+  });
+
+  it("does not use the cookie when an authenticated profile read fails", () => {
+    const failed = resolveActiveRegionAvailability({
+      authenticated: true,
+      profileRead: "error",
+      onboarding: { regionId: "es" },
+    });
+    expect(failed.available).toBe(false);
+
+    const missing = resolveActiveRegionAvailability({
+      authenticated: true,
+      profileRead: "missing",
+      onboarding: { regionId: "do" },
+    });
+    expect(missing).toEqual({ available: true, regionId: "do" });
+
+    const present = resolveActiveRegionAvailability({
+      authenticated: true,
+      profileRead: "ok",
+      accountRegionId: "do",
+      onboarding: { regionId: "es" },
+    });
+    expect(present).toEqual({ available: true, regionId: "do" });
+  });
+
+  it("defaults to Spain when neither source names a region", () => {
+    expect(resolveActiveRegionId({ accountRegionId: null, onboarding: null })).toBe(
+      "es",
+    );
+    expect(resolveActiveRegionId({ accountRegionId: "fr" })).toBe("es");
   });
 });
 
