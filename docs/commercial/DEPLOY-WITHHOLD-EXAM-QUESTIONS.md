@@ -23,14 +23,15 @@ Si el SQL entrara antes que la aplicación, la aplicación vieja seguiría sorte
 2. Con un invitado, abrir un examen nuevo de nivel 2, 3 y 4 (o leer la sesión que acaba de guardarse) y comprobar que ninguno de los cinco ids está en `exerciseIds`.
 3. Abrir el catálogo y la guía, buscar «patata asada» y comprobar que esa ficha no sale. La patata hervida y la frita pueden seguir.
 4. Aplicar entonces, en una transacción, solo ese archivo SQL. No usar `db push` de toda la carpeta.
-5. Volver a leer el banco de `level_exams` y el mismo `carbs_g` de la patata. Los intentos contados en el paso 2 no han cambiado de número ni de `isCorrect`.
+5. Con la clave anónima, `select id from foods where id = 'es-patata-asada'` no devuelve fila. Un alimento cualquiera sigue saliendo. Con `service_role`, la patata sigue en 69 g y 150 g.
+6. Volver a leer el banco de `level_exams`. Los intentos contados en el paso 2 no han cambiado de número ni de `isCorrect`. Una ingesta vieja que apuntara a ese id sigue guardada.
 
 ## Después
 
 - Un intento antiguo de `n2-ex4` sigue mostrando el enunciado de los 35 g. No se recalifica.
-- No hay URL pública de ficha (`/catalog` no tiene una ruta por alimento). La búsqueda del catálogo y de la guía solo mira la lista ya filtrada.
-- El diario, si la persona aún puede abrirlo, sigue listando el alimento para no romper una ingesta ya guardada. La fila también sigue legible por la API de Supabase con la clave anónima, porque esta PR no borra la fila ni cambia el permiso de lectura. Eso es un resto consciente: la ficha deja de ofrecerse en el curso y el catálogo, no desaparece de la base.
-- El admin sigue viendo el alimento y el ejercicio. No es la superficie del alumno.
+- No hay URL pública de ficha. La búsqueda del catálogo, de la guía y de las fichas del curso no incluye `es-patata-asada`. El diario tampoco la ofrece para un registro nuevo. Una ingesta ya guardada sigue pudiendo mostrar el nombre: el servidor la lee con `service_role` solo si el id ya está en esa fila.
+- La lectura pública de `foods` sigue concedida. La política deja fuera solo ese id. La fila no se borra y los gramos no cambian. `service_role` no pasa por esa política, y el admin de alimentos lee con esa clave. El resto de alimentos y el resto de permisos no se tocan.
+- Hasta que ese SQL esté aplicado, la API con la clave anónima sigue devolviendo la fila. La aplicación ya no la ofrece en las listas.
 
 ## Recuperación
 

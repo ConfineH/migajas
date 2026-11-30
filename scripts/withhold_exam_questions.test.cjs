@@ -54,7 +54,10 @@ async function main() {
     `);
   }
   await db.exec(`
-    insert into public.foods (id, carbs_g) values ('es-patata-asada', 69);
+    create role anon nologin;
+    create role authenticated nologin;
+    create role service_role nologin bypassrls;
+    insert into public.foods (id, carbs_g) values ('es-patata-asada', 69), ('pan-blanco', 10);
     insert into public.user_learning_state (user_id, progress, attempts)
     values (
       '11111111-1111-4111-8111-111111111111',
@@ -93,7 +96,26 @@ async function main() {
     throw new Error(`history or catalog row changed: ${JSON.stringify(row)}`);
   }
 
-  console.log(JSON.stringify({ passed: true, levels: exams.rows.length }));
+  await db.exec(`
+    alter table public.foods enable row level security;
+    grant select on public.foods to anon, authenticated, service_role;
+  `);
+  await db.exec("set role authenticated");
+  const asLearner = await db.query("select id from public.foods order by id");
+  const learnerIds = asLearner.rows.map((item) => item.id);
+  if (learnerIds.includes("es-patata-asada") || !learnerIds.includes("pan-blanco")) {
+    throw new Error(`public read still offers the withheld food: ${learnerIds.join(",")}`);
+  }
+  await db.exec("reset role");
+  await db.exec("set role service_role");
+  const asReview = await db.query(
+    "select carbs_g::text as carbs from public.foods where id = 'es-patata-asada'",
+  );
+  if (asReview.rows[0]?.carbs !== "69") {
+    throw new Error("review role cannot read the stored potato row");
+  }
+
+  console.log(JSON.stringify({ passed: true, levels: exams.rows.length, publicIds: learnerIds }));
 }
 
 main().catch((error) => {

@@ -17,6 +17,9 @@ import {
   type LessonUpdateInput,
 } from "@/lib/domain/content-admin";
 import { createServiceClient, isServiceRoleConfigured } from "@/lib/supabase/service";
+import { getContentCache } from "@/lib/content-cache";
+import { mapFoodRow, type FoodRow } from "@/lib/domain/content-mappers";
+import type { FoodItem } from "@/lib/domain/foods";
 import { refreshContentFromSupabase } from "@/lib/content-server";
 
 export async function requireContentAdmin() {
@@ -28,6 +31,14 @@ export async function requireContentAdmin() {
     throw new Error("SERVICE_ROLE_MISSING");
   }
   return user;
+}
+
+export async function listFoodsForReview(): Promise<FoodItem[]> {
+  if (!isServiceRoleConfigured()) return getContentCache().foods;
+  const supabase = createServiceClient();
+  const { data, error } = await supabase.from("foods").select("*").order("name");
+  if (error || !data) return getContentCache().foods;
+  return (data as FoodRow[]).map(mapFoodRow);
 }
 
 export async function updateFood(input: FoodUpdateInput): Promise<string | null> {

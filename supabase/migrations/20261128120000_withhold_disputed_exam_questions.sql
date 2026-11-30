@@ -1,7 +1,12 @@
 -- Remove five exam ids whose stated grams disagree with the catalog card.
--- Does not change foods, lessons, attempts, profiles, intake, or carb figures.
+-- Does not change food rows, lessons, attempts, profiles, intake, or carb figures.
 -- Does not insert a replacement question. An in-progress session keeps the
 -- ids it already drew; the app still resolves those prompts.
+--
+-- The public read of foods stays granted. One id is left out of that read:
+-- es-patata-asada. The row stays, so an old intake entry can still point at it.
+-- service_role bypasses row security, which is how the admin review reads it.
+-- No other food, and no other privilege, changes.
 
 update public.level_exams as exam
 set
@@ -47,3 +52,10 @@ begin
     raise exception 'withheld exam pool is shorter than the draw for %', short_level;
   end if;
 end $$;
+
+drop policy if exists "Public read foods" on public.foods;
+
+create policy "Public read foods"
+  on public.foods for select
+  to anon, authenticated
+  using (id is distinct from 'es-patata-asada');

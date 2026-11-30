@@ -4,7 +4,8 @@ import { DiaryClient, type DiaryEntryView } from "@/components/DiaryClient";
 import { AppPageLayout } from "@/components/layout/AppPageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { requireClinicalAccess } from "@/lib/clinical-access";
-import { getFoodsForCountry, getFoodById } from "@/lib/data/foods";
+import { getCatalogFoodsForCountry, getFoodById } from "@/lib/data/foods";
+import { foodForExistingIntake } from "@/lib/supabase/withheld-food";
 import { enrichFoods, localizeFoodDisplay } from "@/lib/domain/foods";
 import { formatExchangeRule, getRegionById } from "@/lib/domain/regions";
 import { CLINICAL_SURFACE_SUSPENDED } from "@/lib/domain/user-profile";
@@ -61,13 +62,13 @@ export default async function DiaryPage() {
 
   const region = getRegionById(access.profile.region_id);
   const foods = enrichFoods(
-    getFoodsForCountry(region.foodCountry),
+    getCatalogFoodsForCountry(region.foodCountry),
     region.exchangeUnitG,
     region.id,
   );
   const rawEntries = await listIntakeEntries(access.user.id, today, today);
-  const entries: DiaryEntryView[] = rawEntries.map((entry) => {
-    const food = getFoodById(entry.food_id);
+  const entries: DiaryEntryView[] = await Promise.all(rawEntries.map(async (entry) => {
+    const food = getFoodById(entry.food_id) ?? (await foodForExistingIntake(entry.food_id));
     const displayFood = food ? localizeFoodDisplay(food, region.id) : null;
     return {
       ...entry,
@@ -75,7 +76,7 @@ export default async function DiaryPage() {
       portionText: food?.portionText ?? "",
       editable: entry.local_date === today,
     };
-  });
+  }));
 
   return (
     <>
