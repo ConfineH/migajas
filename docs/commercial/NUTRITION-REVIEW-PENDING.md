@@ -1,80 +1,133 @@
-# Discrepancias nutricionales pendientes de revisión profesional
+# Qué necesitamos que decida un dietista-nutricionista
 
-Fecha del árbol: 28 de noviembre de 2026. Commit de referencia: `a43acaa` en `main`.
+Migajas es un curso para aprender a contar raciones de hidratos con alimentos de España y de República Dominicana. No pide insulina ni fija una dieta.
 
-Este documento reúne cifras que ya están en el repositorio y que no coinciden entre sí, o que el registro de auditoría dejó sin dictamen. No elige un valor. No añade ninguna cifra nueva. No es una validación clínica ni cierra la evaluación de la posible brecha de datos.
+En España el curso dice que **10 g de hidratos son 1 ración**. En República Dominicana dice que **15 g son 1 ración**. Este encargo es solo de los ejemplos de España. No le pedimos que valide toda la aplicación ni la regla de 15 g.
 
-Regla que el producto enseña hoy, sin que este documento la ratifique: España, 10 g de hidratos = 1 ración; República Dominicana, 15 g = 1 ración. Las raciones de abajo usan la regla de España porque los ejemplos están en ese catálogo.
+Hay alimentos en los que **la lección o el examen dicen una cantidad y la ficha del alimento dice otra**, o en los que **la ficha cita dos cuentas que no cuadran**. No hemos elegido cuál es la buena. No queremos que nos proponga un número inventado. Para cada caso, marque una de estas tres:
 
-## Qué se retiró de las lecciones y qué sigue visible
+1. **Se puede enseñar** esta cantidad, con esta porción (gramos o mililitros, crudo o cocinado, con o sin piel) y esta fuente.
+2. **Quitar el ejemplo** hasta que haya una fuente. No hace falta poner otro alimento en su lugar.
+3. **Son dos cosas distintas** (por ejemplo un puré de sobre y un puré de patata) y hay que separarlas.
 
-La migración `20261126190000_hold_unreviewed_nutrition_examples.sql` cambia el texto de cuatro lecciones y unos identificadores de examen. No modifica `public.foods`. Los enunciados retirados siguen en el historial de intentos porque el ejercicio antiguo conserva su id.
+Puede contestar en el mismo documento, al lado de cada caso.
 
-| Tema | Dónde dejó de enseñarse como dato cerrado | Qué sigue en el catálogo (`foods.json` y, si no hubo otra migración, en la ficha) |
+## Casos que el alumno todavía puede ver
+
+### Pan integral, 100 g
+
+- La lección y dos preguntas del examen dicen: **45 g de hidratos** y **8 g de fibra**. Si no se resta la fibra, son **4,5 raciones**. Si se resta, **37 g y 3,7 raciones**. El curso enseña a contar los hidratos totales y, en esa misma lección, muestra también la cuenta neta.
+- La ficha guardada en el archivo del catálogo dice **43 g de hidratos** en 100 g y 8 g de fibra en esa porción. La nota cita la tabla de raciones de Murillo (3ª ed.) y BEDCA, sin número de ficha.
+- La base de datos de la que sale el curso en la web se cargó con **45 g** y la nota «8 g de fibra por 100 g (BEDCA)». El 27 de noviembre de 2026 esa cifra de 45 g seguía en producción. No la hemos vuelto a leer.
+
+Decida si el total que debe puntuar el examen es 43 g o 45 g, y si los 8 g de fibra van con esa cantidad.
+
+### Uvas
+
+- La pregunta del examen dice: **100 g de uvas, 18 g de hidratos, 1,8 raciones**.
+- La ficha dice: **100 g, 15 g de hidratos**, porción «15-17 uvas» (1,5 raciones).
+- La lección de fruta repite los 18 g por 100 g.
+
+### Pasta cocida
+
+- La pregunta dice: **1 taza, 140 g, 35 g de hidratos, 3,5 raciones**.
+- La ficha dice: **140 g, 31 g de hidratos**. La nota indica 22,2 g por 100 g (Murillo y BEDCA).
+
+### Fabada
+
+- La pregunta y la lección dicen: **1 plato, 300 g, 30 g de hidratos, 3 raciones**.
+- La ficha dice: **300 g, 35 g de hidratos**.
+
+### Guisantes cocidos
+
+- La pregunta dice: **100 g, 14 g de hidratos, 1,4 raciones**.
+- La ficha dice: **100 g, 10 g de hidratos**.
+
+### Gazpacho
+
+- La pregunta dice: **1 vaso, 250 ml, unos 10 g de hidratos, 1 ración**.
+- La ficha es **1 bol de 300 g con 15 g de hidratos**. A esa misma proporción, 250 g serían unos 12,5 g, no 10 g. Confirme si el vaso y el bol son la misma receta.
+
+### Fresas, en la lección
+
+- La lección dice: **100 g de fresas, unos 6 g de hidratos**.
+- La ficha es **1 taza, 150 g, 10 g de hidratos** (unos 6,7 g por 100 g).
+
+### Zanahoria, en la lección
+
+- La lección dice: **100 g cruda, unos 7 g**; **100 g hervida, unos 5 g**.
+- La ficha que existe es solo la cocida: **80 g, 4 g de hidratos** (5 g por 100 g). No hay ficha de la cruda.
+
+### Tarta, en la lección
+
+- La lección dice que **100 g de tarta de cumpleaños son unos 35 a 50 g de hidratos**.
+- La ficha guarda **100 g y 45 g**. El 45 g cae dentro de ese rango. Confirme si el rango puede quedarse o si la ficha debe ser la única cifra.
+
+### Arroz, diferencia de 1 g
+
+- Una pregunta dice **150 g de arroz cocido, 40 g de hidratos**.
+- La ficha guarda **39 g**. La nota dice 26,3 g por 100 g. Lo dejamos apuntado por si quiere unificar el redondeo. No lo tratamos como dos fuentes en conflicto.
+
+## Casos que la lección ya no enseña como un dato cerrado, pero la ficha sigue
+
+El alumno ya no ve estas cifras dentro de la lección. La ficha del catálogo sigue ahí. Diga si la ficha puede quedarse, si hay que quitarla, o si el número debe cambiar. No cambie usted el archivo: basta la decisión.
+
+### Patata asada
+
+- La lección dice que la cifra está en revisión y ya no la usa como ejemplo.
+- La ficha sigue: **1 mediana (150 g) = 69 g de hidratos (6,9 raciones)** y **11,9 g de fibra** en esos 150 g.
+- La nota de la ficha dice: tabla BEDCA, ficha 2402, unos 46 g de hidratos por 100 g, 47 % de agua, 7,9 g de fibra por 100 g; la patata hervida (ficha 2404) unos 15,6 g por 100 g y 79 % de agua. También dice que la tabla de Murillo redondea **35 g de patata al horno o asada = 1 ración**, y que por encima de ese redondeo se usa BEDCA.
+- Una lectura anterior de esas mismas fuentes, el 14 de noviembre de 2026, anotó 46,06 g por 100 g en la ficha 2402 y que **ni BEDCA ni Murillo dicen que una patata asada mediana pese 150 g**. No hemos vuelto a abrir las webs.
+- La cuenta 46 g × 1,5 = 69 g es la de la ficha. Lo que no está resuelto es si 150 g asados son «la misma patata» que 150 g hervidos, y si la ficha 2402 es una patata entera, en trozos, con piel o sin piel.
+- Para comparar, la ficha de **patata hervida** es 150 g y 23 g de hidratos (unos 15,4 g por 100 g, 2,3 raciones). No le pedimos que cambie esa ficha en este encargo, salvo que al revisar la asada vea que también está mal.
+
+### Yogur natural
+
+- La lección ya no usa el ejemplo «125 g × 5 g por 100 g».
+- La ficha es **1 unidad de 125 g = 5 g de hidratos (0,5 raciones)**.
+- La nota dice a la vez «200 g = 1 ración» y «la unidad de 125 g = 0,5 raciones». Esas dos frases no dan el mismo resultado: si 200 g son 10 g de hidratos, 125 g serían 6,25 g, no 5 g. La nota no trae número de ficha BEDCA.
+
+### Puré de patata
+
+- La lección ya no dice que 100 g de puré de sobre tengan unos 12 g de hidratos.
+- La ficha dice **100 g (media taza) = 15 g de hidratos**. La nota solo habla de «1,5 g de fibra por 100 g (BEDCA)» y no explica de dónde salen los 15 g ni si es puré de sobre o puré casero.
+
+### Lentejas cocidas
+
+- La lección ya no dice que un plato de 200 g tenga unos 24 g de hidratos.
+- La ficha de media taza dice **100 g = 20 g de hidratos** (la nota: 50 g = 1 ración). La ficha del plato dice **200 g = 40 g**. Un texto antiguo de esa ficha de 200 g decía 12 g por 100 g.
+
+### Garbanzos y alubias cocidos
+
+- La lección ya no dice «100 g de garbanzos ≈ 16 g» ni «100 g de alubias ≈ 14 g».
+- Las fichas dicen **100 g = 18 g** en los dos. La nota: 55 g = 1 ración.
+
+## Cómo devolver la respuesta
+
+Para cada apartado, una frase del tipo: «enseñar X g en Y g de alimento, fuente Z», o «quitarlo», o «son dos alimentos». No hace falta entrar en el programa ni conocer nombres de archivos.
+
+Quien lleve la respuesta al equipo técnico puede usar el anexo. Esos códigos no cambian el sentido de la decisión.
+
+## Anexo para el equipo técnico
+
+No forma parte de lo que tiene que leer el dietista.
+
+| Caso | Pregunta o paso | Ficha |
 | --- | --- | --- |
-| Patata asada | Paso `l2-lesson-2-s1a`: el texto dice que la cifra está en revisión y ya no lleva `foodId` | `es-patata-asada`: 150 g, 69 g de hidratos, porción «1 mediana (150 g)», fibra de la ficha 11,9 g |
-| Yogur como etiqueta de 5 g/100 g | Paso `l1-lesson-2-s4` pasa a un ejemplo hipotético, sin ficha | `yogur-natural`: 125 g, 5 g de hidratos, porción «1 unidad» |
-| Puré | Paso `l2-lesson-2-s3` ya no usa la cifra del sobre | `es-pure-patata`: 100 g, 15 g de hidratos, porción «1/2 taza» |
-| Lentejas de un plato | Paso `l2-lesson-3-s1` ya no usa la cifra retirada | `lentejas-cocidas`: 100 g, 20 g de hidratos. `lentejas-cocidas-200g`: 200 g, 40 g de hidratos |
-| Garbanzos y alubias del paso retirado | Paso `l2-lesson-3-s2` ya no usa esas cifras | `garbanzos-cocidos` y `alubias-cocidas`: 100 g, 18 g de hidratos cada uno |
+| Pan 45 g frente a 43 g | Lección `l1-lesson-4`, paso `l1-lesson-4-s3`. Preguntas `ex-l1-4-fiber-net-carbs` y `n1-ex10` | `pan-integral-100g` |
+| Uvas 18 g frente a 15 g | `n3-ex6`. Lección `l3-lesson-2` | `uvas` |
+| Pasta 35 g frente a 31 g | `n2-ex4` | `pasta-cocida-140g` |
+| Fabada 30 g frente a 35 g | `n4-ex6`. Lección `l4-lesson-2` | `es-fabada` |
+| Guisantes 14 g frente a 10 g | `n3-ex11` | `guisantes-cocidos` |
+| Gazpacho 10 g frente a 15 g / 300 g | `n4-ex5` | `es-gazpacho` |
+| Fresas | Lección `l3-lesson-2` | `fresas` |
+| Zanahoria | Lección `l3-lesson-1` | `zanahoria` |
+| Tarta 35–50 g | Lección `l5-lesson-3` | `tarta-cumpleanos` |
+| Arroz 40 g frente a 39 g | `ex-l2-1-rice-pasta-portions` | `arroz-cocido-150g` |
+| Patata asada 69 g / 150 g | Paso `l2-lesson-2-s1a` ya no la enseña | `es-patata-asada` |
+| Yogur 5 g / 125 g | Paso `l1-lesson-2-s4` ya no usa 5 g/100 g | `yogur-natural` |
+| Puré 15 g / 100 g | Paso `l2-lesson-2-s3` ya no usa los 12 g | `es-pure-patata` |
+| Lentejas 20 g/100 g y 40 g/200 g | Paso `l2-lesson-3-s1` ya no usa los 24 g | `lentejas-cocidas`, `lentejas-cocidas-200g` |
+| Garbanzos y alubias 18 g/100 g | Paso `l2-lesson-3-s2` ya no usa 16 g ni 14 g | `garbanzos-cocidos`, `alubias-cocidas` |
 
-El texto que se retiró, y que no debe volver sin dictamen, decía: patata asada 150 g = 69 g de hidratos (6,9 raciones); yogur 125 g × 5 g/100 g = 6,25 g; puré 100 g ≈ 12 g; lentejas 200 g ≈ 24 g; garbanzos 100 g ≈ 16 g; alubias 100 g ≈ 14 g.
-
-## Fuentes que el propio repositorio ya cita
-
-No se han vuelto a consultar las bases en esta pasada. Lo que sigue es el texto guardado en la ficha o en el registro del 14 de noviembre de 2026.
-
-**Patata asada.** La nota de `es-patata-asada` dice: BEDCA2 f_id 2402, 46 g de hidratos/100 g, agua 47 %; 150 g = 69 g; fibra 7,9 g/100 g, no se suma; la hervida (f_id 2404) en 15,6 g/100 g y 79 % de agua; Murillo 3ª ed. redondea 35 g de alimento = 1 ración y, por encima de ese redondeo, manda BEDCA. El registro del 14 de noviembre anotó, además, 46,06 g/100 g y que ni BEDCA ni Murillo dan la medida «1 mediana = 150 g» para la asada. Murillo 2019 y 2022, según ese registro: 35 g de patata al horno o asada = 1 ración (10 g de hidratos), sin medida habitual. La aritmética 46 g/100 g × 150 g = 69 g es la de la ficha. Lo que no está resuelto es si 150 g asados son «la misma patata» que 150 g hervidos, y qué preparación (entera, en trozos, con piel) describe el f_id 2402.
-
-**Patata hervida, como contraste ya presente en la ficha.** `patata-cocida-150g`: 150 g, 23 g de hidratos. La nota dice 15,4 g/100 g y ≈ 2,3 raciones. No se pide sustituir este valor aquí.
-
-**Yogur natural.** La nota dice a la vez «200 g = 1 ración» y «unidad 125 g = 0,5 raciones». 0,5 raciones son 5 g, que es el `carbsG` guardado. 125/200 de una ración de 10 g serían 6,25 g. El producto no explica cuál de las dos frases manda. No hay f_id de BEDCA en esa nota.
-
-**Puré.** La nota es «Base · 1,5 g fibra/100 g (BEDCA)». No cita f_id ni los 15 g de hidratos. El paso retirado hablaba de ~12 g/100 g para un puré de sobre. Son dos productos o dos fuentes sin conciliar.
-
-**Lentejas.** La nota de `lentejas-cocidas` dice: lentejas hervidas, 50 g = 1 ración, luego 100 g = 2 raciones (20 g). La ficha de 200 g guarda 40 g. El paso retirado decía ~24 g en 200 g (~12 g/100 g). La nota de la semilla antigua de `lentejas-cocidas-200g` decía «12 g HC/100 g».
-
-**Garbanzos y alubias.** La nota dice garbanzo hervido y judías blancas hervidas: 55 g = 1 ración, luego 100 g ≈ 1,8 raciones (18 g). El paso retirado decía ~16 g y ~14 g por 100 g.
-
-**Pan integral.** Siguen a la vez tres textos:
-
-| Lugar | Cantidad | Hidratos | Fibra | Raciones ES si se usa el hidrato total |
-| --- | --- | --- | --- | --- |
-| Semilla `20260713160000_seed_content.sql`, id `pan-integral-100g` | 100 g | 45 g | nota «8 g fibra/100 g (BEDCA)» | 4,5 |
-| Lección `l1-lesson-4`, paso `l1-lesson-4-s3` | 100 g | 45 g totales | 8 g; netos 37 g | 4,5 totales; 3,7 netos |
-| Ejercicios activos `ex-l1-4-fiber-net-carbs` y `n1-ex10` | 100 g | 45 g | 8 g en el primero | respuesta 3,7 netos y 4,5 totales |
-| `foods.json`, id `pan-integral-100g` | 100 g | 43 g | `fiberG` 8 en la porción | 4,3 si se usara el JSON |
-
-La nota del JSON dice «pan de grano entero ≈ 43 g HC/100 g» y cita Murillo 3ª ed. y BEDCA, sin f_id. No hay una migración posterior a la semilla que cambie 45 por 43. El registro del 27 de noviembre de 2026 decía que producción seguía en 45 g y que la base no tiene columna de fibra. Esta pasada no ha vuelto a leer la base remota. Si el curso se hidrata desde Supabase, la ficha en vivo puede seguir en 45 g mientras el JSON de reserva dice 43 g. Los ejercicios viven en el bundle y puntúan 45 g.
-
-La lección enseña hidratos totales y, en el mismo paso, el cálculo neto. Hace falta decir si 43 g o 45 g es el total que debe puntuar, y si los 8 g de fibra acompañan a esa cantidad.
-
-## Preguntas que todavía puntúan otra cifra que la ficha JSON
-
-Estas preguntas están en el banco del commit `a43acaa`. Una preparación aparte puede sacarlas del sorteo sin poner un número nuevo. El enunciado y la respuesta guardada no cambian, para que un intento antiguo siga leyéndose.
-
-| Id | Enunciado que se puntúa | Respuesta | Ficha JSON enlazada |
-| --- | --- | --- | --- |
-| `n3-ex6` | 100 g de uvas, 18 g de hidratos | 1,8 raciones | `uvas`: 100 g, 15 g de hidratos, porción «15-17 uvas» |
-| `n2-ex4` | 140 g de pasta cocida, 35 g de hidratos | 3,5 raciones | `pasta-cocida-140g`: 140 g, 31 g de hidratos. La nota dice 22,2 g/100 g |
-| `n4-ex6` | 300 g de fabada, 30 g de hidratos | 3,0 raciones | `es-fabada`: 300 g, 35 g de hidratos |
-| `n3-ex11` | 100 g de guisantes cocidos, 14 g de hidratos | 1,4 raciones | `guisantes-cocidos`: 100 g, 10 g de hidratos |
-| `n4-ex5` | 250 ml de gazpacho, ~10 g de hidratos | 1,0 ración | `es-gazpacho`: 300 g, 15 g de hidratos (un bol). A la misma densidad, 250 g serían 12,5 g |
-
-También hay lecciones que repiten esas cifras: `l3-lesson-2` (uvas 18 g/100 g; fresas 100 g ≈ 6 g, mientras `fresas` es 150 g y 10 g), `l3-lesson-1` (zanahoria cruda ≈ 7 g/100 g y hervida ≈ 5 g/100 g; la ficha `zanahoria` es cocida, 80 g y 4 g, es decir 5 g/100 g), `l4-lesson-2` (fabada 30 g) y `l5-lesson-3` (tarta 35–50 g/100 g; la ficha `tarta-cumpleanos` es 100 g y 45 g).
-
-Diferencias de 1 g que este listado no trata como conflicto de fuente: arroz 150 g, el ejercicio `ex-l2-1-rice-pasta-portions` dice 40 g y la ficha guarda 39 g.
-
-## Qué se pide al profesional
-
-Para cada fila, una de estas tres salidas, por escrito:
-
-1. La cifra que puede enseñarse, con la fuente, la porción (gramos o mililitros, crudo o cocido, con o sin piel) y si la ración de España es 10 g de hidratos totales.
-2. Retirar el ejemplo hasta que haya fuente, sin inventar un sustituto.
-3. Diferir, si la ficha y el examen describen dos alimentos distintos (puré de sobre frente a puré de patata, pan de la semilla frente al del JSON).
-
-No hace falta revisar en este encargo el resto del catálogo. República Dominicana conserva su regla de 15 g sin que este documento la declare validada.
-
-## Qué queda fuera
-
-No se notifican datos a nadie. No se propone un valor de sustitución. No se reescriben intentos ni ingestas. Aplicar en producción cualquiera de las preparaciones de código es una decisión distinta.
+Este documento no valida ninguna cifra, no cierra una evaluación jurídica y no pide desplegar nada.
