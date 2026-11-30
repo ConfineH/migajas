@@ -37,6 +37,40 @@ Eso no es una migración de `supabase/migrations` y no debe enviarse a producci�
 
 Los 24 archivos son los de este `main`. No incluyen una migración que aún no esté en `main`.
 
+## Alternativas
+
+Las cuatro dejan la base de producción como está hasta que alguien apruebe un paso concreto. Ninguna reescribe intentos, alimentos ni datos clínicos. La que está probada en esta rama es la A.
+
+### A. Ajuste solo en local, sin nueva versión en el historial
+
+Es lo que hace `scripts/empty_database_replay.proposal.cjs`. Los archivos de `supabase/migrations` no cambian. Una base vacía de desarrollo aplica, en memoria, el `ALTER` de las dos columnas antes de la semilla y se salta el `REVOKE` mientras la función no exista. La migración posterior crea la función y deja `EXECUTE` solo en `service_role`.
+
+Sirve para reconstruir desde cero en un ordenador de desarrollo. No arregla un `supabase db reset` que ejecute los archivos tal cual, porque ese comando no conoce el ajuste. No añade ni modifica filas en el historial de producción.
+
+### B. Editar los dos archivos históricos (la PR #3, abierta)
+
+La semilla crearía las columnas antes del `INSERT`. El candado revocaría solo si la función ya existe. Un clon vacío pasaría esos dos archivos sin un script aparte.
+
+El coste es que cambia el texto de dos versiones que producción ya tiene registradas. El historial remoto ya no coincide del todo con los nombres locales. Reescribir esos archivos aumenta esa diferencia. Supabase no vuelve a ejecutar una versión ya marcada como aplicada, así que producción no reinsertaría la semilla por el mero hecho de fusionar. El riesgo aparece si alguien repara el historial o reaplica el archivo a mano. Por eso esta vía no se recomienda sin un sí que acepte esa diferencia de historial.
+
+### C. Una migración nueva, con fecha anterior a la semilla, que solo añada columnas
+
+Un archivo nuevo cuyo nombre ordene antes de `20260713160000` y haga `ADD COLUMN IF NOT EXISTS` de `pool_exercise_ids` y `questions_per_exam`. En una base vacía, esa versión corre antes de la semilla y el `INSERT` encuentra las columnas. En producción, `db push` aplicaría solo ese archivo nuevo: añadir una columna que ya existe no cambia datos.
+
+No resuelve el segundo fallo. El `REVOKE` del 14 de julio sigue ejecutándose antes de que exista la función. Hace falta la A o la B para ese archivo, o la D.
+
+### D. Una migración nueva, entre la semilla y el candado, que cree la función solo si falta
+
+Un archivo con versión posterior a la semilla y anterior a `20260714160300` haría `CREATE FUNCTION` únicamente si `get_org_dashboard_stats()` no existe. El `REVOKE` siguiente encontraría la función. La migración de agosto, que ya está en el repo, haría `CREATE OR REPLACE` con el cuerpo real y volvería a dejar el permiso en `service_role`.
+
+En producción la función ya existe, así que el `CREATE` condicional no la sustituye. En una base vacía sí crea un cuerpo provisional, que la migración posterior reemplaza.
+
+Sigue sin arreglar la semilla. Tiene que ir con la C. Y mete dos versiones nuevas en el historial: producción las aplicaría en el próximo `db push`. El cuerpo provisional no puede quedar como la función real si la migración posterior no llega a ejecutarse. Por eso no se deja escrita en esta rama: haría falta revisar el cuerpo provisional contra `20260715160000_commercial_admin_rpc.sql` antes de añadir esos archivos.
+
+### Qué no hacer
+
+No borrar versiones ya aplicadas para «empezar de cero» en el proyecto alojado. No ejecutar la semilla otra vez sobre esa base: el `INSERT` repetiría alimentos y lecciones. No usar la A como si fuera una migración de producción.
+
 ## Límites
 
 El `auth.uid()` del script no es el de Supabase. No demuestra políticas contra un proyecto alojado. No repara el historial remoto ya divergente. No toca alimentos, intentos ni datos clínicos. Fusionar la PR #3, editar los archivos viejos o lanzar `db push` sigue pendiente de aprobación.
