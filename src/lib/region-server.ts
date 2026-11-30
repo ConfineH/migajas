@@ -1,31 +1,35 @@
 import {
   DEFAULT_REGION_ID,
   getRegionById,
-  resolveActiveRegionId,
+  resolveActiveRegionAvailability,
   type RegionProfile,
 } from "@/lib/domain/regions";
 import { getOnboardingState } from "@/lib/onboarding";
 import { getAuthUser } from "@/lib/supabase/auth";
-import { getUserProfile } from "@/lib/supabase/user-profile";
+import { readUserProfile } from "@/lib/supabase/user-profile";
 
-export async function getActiveRegion(): Promise<RegionProfile> {
-  const [state, accountRegionId] = await Promise.all([
-    getOnboardingState(),
-    readAccountRegionId(),
-  ]);
-  return getRegionById(
-    resolveActiveRegionId({
-      accountRegionId,
-      onboarding: state,
-    }),
-  );
+export class AccountRegionUnavailableError extends Error {
+  constructor() {
+    super("No se pudo leer la región de la cuenta.");
+    this.name = "AccountRegionUnavailableError";
+  }
 }
 
-async function readAccountRegionId(): Promise<string | null> {
-  const user = await getAuthUser();
-  if (!user) return null;
-  const profile = await getUserProfile(user.id);
-  return profile?.region_id ?? null;
+export async function getActiveRegion(): Promise<RegionProfile> {
+  const [state, user] = await Promise.all([
+    getOnboardingState(),
+    getAuthUser(),
+  ]);
+  const profileRead = user ? await readUserProfile(user.id) : null;
+  const resolved = resolveActiveRegionAvailability({
+    authenticated: Boolean(user),
+    profileRead: profileRead?.status ?? "missing",
+    accountRegionId:
+      profileRead?.status === "ok" ? profileRead.profile.region_id : null,
+    onboarding: state,
+  });
+  if (!resolved.available) throw new AccountRegionUnavailableError();
+  return getRegionById(resolved.regionId);
 }
 
 export function getDefaultRegion(): RegionProfile {

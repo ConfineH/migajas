@@ -6,6 +6,7 @@ import {
   formatExchangeRule,
   regionIdFromQuery,
   recommendCourseUrl,
+  resolveActiveRegionAvailability,
   resolveActiveRegionId,
   resolveOnboardingRegionId,
   resolveRegionIdFromOnboarding,
@@ -82,6 +83,30 @@ describe("resolveActiveRegionId", () => {
         onboarding: { regionId: "do" },
       }),
     ).toBe("do");
+  });
+
+  it("does not use the cookie when an authenticated profile read fails", () => {
+    const failed = resolveActiveRegionAvailability({
+      authenticated: true,
+      profileRead: "error",
+      onboarding: { regionId: "es" },
+    });
+    expect(failed.available).toBe(false);
+
+    const missing = resolveActiveRegionAvailability({
+      authenticated: true,
+      profileRead: "missing",
+      onboarding: { regionId: "do" },
+    });
+    expect(missing).toEqual({ available: true, regionId: "do" });
+
+    const present = resolveActiveRegionAvailability({
+      authenticated: true,
+      profileRead: "ok",
+      accountRegionId: "do",
+      onboarding: { regionId: "es" },
+    });
+    expect(present).toEqual({ available: true, regionId: "do" });
   });
 
   it("defaults to Spain when neither source names a region", () => {

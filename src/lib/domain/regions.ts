@@ -106,6 +106,32 @@ export function resolveActiveRegionId(input: {
   return resolveRegionIdFromOnboarding(input.onboarding ?? null);
 }
 
+/**
+ * A failed profile read is not an absent profile. The cookie must not fill
+ * that gap, or a signed-in person would silently change ration rule.
+ */
+export function resolveActiveRegionAvailability(input: {
+  authenticated: boolean;
+  profileRead: "ok" | "missing" | "error";
+  accountRegionId?: string | null;
+  onboarding?: { regionId?: string; country?: string } | null;
+}): { available: true; regionId: string } | { available: false } {
+  if (input.authenticated && input.profileRead === "error") {
+    return { available: false };
+  }
+  const accountRegionId =
+    input.authenticated && input.profileRead === "ok"
+      ? input.accountRegionId
+      : null;
+  return {
+    available: true,
+    regionId: resolveActiveRegionId({
+      accountRegionId,
+      onboarding: input.onboarding,
+    }),
+  };
+}
+
 /** Link a professional shares. Uses their account country. */
 export function recommendCourseUrl(siteUrl: string, regionId: string): string {
   const origin = siteUrl.trim().replace(/\/$/, "");
