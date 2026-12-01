@@ -21,7 +21,16 @@ export function sanitizePostAuthRedirect(
   fallback: string = DEFAULT_POST_AUTH_PATH,
 ): string {
   if (!next) return fallback;
-  if (!next.startsWith("/") || next.startsWith("//")) return fallback;
+  try {
+    const decoded = decodeURIComponent(next);
+    if (
+      !next.startsWith("/") ||
+      decoded.startsWith("//") ||
+      /[\\\u0000-\u0020\u007f]/.test(decoded)
+    ) return fallback;
+  } catch {
+    return fallback;
+  }
   return next;
 }
 

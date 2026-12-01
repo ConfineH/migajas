@@ -14,20 +14,18 @@ export default function TermsPage() {
         <AppPageLayout className="prose prose-stone py-10">
           <h1 className="font-display">Términos y condiciones</h1>
           <p className="text-sm text-muted">
-            Versión {LEGAL_VERSIONS.terms_of_service}. Última actualización: 16
-            de septiembre de 2026.
+            Versión {LEGAL_VERSIONS.terms_of_service}. Última actualización: 1 de diciembre de 2026.
           </p>
 
           <h2>1. Objeto</h2>
           <p>
             Migajas es una herramienta educativa para aprender a estimar
-            carbohidratos con comida real. No es un dispositivo médico ni
-            sustituye el consejo de un profesional sanitario.
+            carbohidratos con comida real. El contenido está pendiente de validación sanitaria independiente y no sustituye el consejo de un profesional sanitario.
           </p>
 
           <h2>2. Uso aceptable</h2>
           <ul>
-            <li>Usar la app para aprender a contar carbohidratos, como paciente o como profesional que indica el curso.</li>
+            <li>Explorar el material educativo como invitado o revisarlo desde la experiencia profesional. No presentarlo como un recurso con aval sanitario independiente.</li>
             <li>No intentar eludir controles de progreso ni acceder a datos ajenos.</li>
             <li>
               No usar Migajas para diagnóstico, ajuste de medicación ni
@@ -37,13 +35,11 @@ export default function TermsPage() {
 
           <h2>3. Seguimiento personal</h2>
           <p>
-            El diario y los reportes son opcionales y requieren consentimiento
-            explícito para datos de salud. Un profesional no abre tu diario: solo
-            ve el informe si tú se lo envías. En el diario puedes marcar qué es
-            esa persona para ti, marcar un recordatorio el mes que viene o todos
-            los meses, y retirar el acceso a una persona concreta. El diario no
-            envía informes solo. Si retiras el consentimiento desde
-            Configuración, borramos todas las copias enviadas.
+            El registro de nuevas cuentas, la activación del seguimiento personal,
+            los nuevos registros del diario y el intercambio de informes están
+            suspendidos. Las cuentas existentes mantienen las opciones disponibles
+            de consulta, exportación y retirada de acceso a datos previamente
+            aportados. No se deben introducir datos de pacientes para revisar el proyecto.
           </p>
 
           <h2>4. Limitación de responsabilidad</h2>
@@ -54,15 +50,15 @@ export default function TermsPage() {
 
           <h2>5. Incidencias y contacto</h2>
           <p>
-            Para reportar abusos, errores o solicitudes relacionadas con tus
-            datos, usa Configuración o reclama ante la AEPD. Si operas Migajas
-            en tu organización, sustituye este apartado por el canal del
-            contrato.
+            Migajas es un proyecto independiente de Jose A. Hyeon.
+            Para comunicar errores, incidencias o solicitudes sobre tus datos,
+            escribe a <a href="mailto:hola@migajas.org">hola@migajas.org</a>.
+            Las solicitudes sobre datos también pueden gestionarse desde
+            Configuración en una cuenta existente.
           </p>
 
           <p className="text-sm text-muted">
-            Condiciones de uso de esta instancia pública. La identidad mercantil
-            completa se publicará con la primera licencia.
+            Condiciones de la fase actual de revisión profesional. No se ofrecen servicios clínicos ni se solicita la participación de pacientes en un piloto.
           </p>
 
           <p>

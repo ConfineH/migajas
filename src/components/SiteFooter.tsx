@@ -7,7 +7,7 @@ export async function SiteFooter() {
     <footer className="mt-auto border-t border-border/60">
       <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p className="text-pretty">
-          Herramienta educativa. No sustituye el consejo de tu equipo de salud.
+          Proyecto educativo en revisión profesional. No sustituye el consejo de tu equipo de salud.
         </p>
         <nav aria-label="Pie de página">
           <ul className="flex flex-wrap gap-x-5 gap-y-1">

@@ -37,7 +37,9 @@ describe("seo", () => {
     expect(ROBOTS_DISALLOW_PREFIXES).toContain("/api");
     expect(ROBOTS_DISALLOW_PREFIXES).toContain("/login");
     expect(ROBOTS_DISALLOW_PREFIXES).toContain("/catalog");
-    expect(ROBOTS_DISALLOW_PREFIXES).toContain("/profesional");
+    expect(ROBOTS_DISALLOW_PREFIXES).toContain("/profesional$");
+    expect(ROBOTS_DISALLOW_PREFIXES).toContain("/profesional/");
+    expect(ROBOTS_DISALLOW_PREFIXES).not.toContain("/profesional");
     expect(ROBOTS_DISALLOW_PREFIXES).toContain("/primera-racion");
   });
 

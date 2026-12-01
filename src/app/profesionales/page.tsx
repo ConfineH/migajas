@@ -12,16 +12,10 @@ import {
   PROFESSIONAL_SCRIPT,
 } from "@/lib/domain/professional-cycle";
 import { buildPageMetadata, PUBLIC_PAGE_SEO } from "@/lib/domain/seo";
-import { getAuthUser } from "@/lib/supabase/auth";
-import { getUserProfile } from "@/lib/supabase/user-profile";
 
 export const metadata = buildPageMetadata(PUBLIC_PAGE_SEO.profesionales);
 
-export default async function ProfesionalesPage() {
-  const user = await getAuthUser();
-  const profile = user ? await getUserProfile(user.id) : null;
-  const hasProfessionalProfile = profile?.is_professional === true;
-
+export default function ProfesionalesPage() {
   return (
     <>
       <AppNavBar />
@@ -37,19 +31,8 @@ export default async function ProfesionalesPage() {
 
           <div className="mb-12 flex flex-wrap gap-3">
             <Button href="/learn">{PROFESSIONAL_PAGE.ctaPrimary}</Button>
-            <Button
-              href={
-                hasProfessionalProfile
-                  ? "/profesional"
-                  : user
-                    ? "/profesional/alta"
-                    : "/login?next=/profesional/alta"
-              }
-              variant="secondary"
-            >
-              {hasProfessionalProfile
-                ? "Ir a tu perfil"
-                : PROFESSIONAL_PAGE.ctaSecondary}
+            <Button href="mailto:hola@migajas.org" variant="secondary">
+              {PROFESSIONAL_PAGE.ctaSecondary}
             </Button>
           </div>
 
@@ -97,7 +80,7 @@ export default async function ProfesionalesPage() {
           <div className="mb-12 grid gap-6 md:grid-cols-2">
             <section className="callout-sage">
               <h2 className="font-display text-xl font-medium text-foreground">
-                Qué puede hacer el profesional
+                Cómo puedes colaborar
               </h2>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted">
                 {PROFESSIONAL_CAN.map((item) => (
@@ -119,7 +102,7 @@ export default async function ProfesionalesPage() {
 
           <blockquote className="feature-card mb-10 p-6 sm:p-8">
             <p className="text-sm font-medium uppercase tracking-wide text-sage-strong">
-              Guion de consulta
+              Propuesta para una primera conversación
             </p>
             <p className="mt-3 font-display text-xl font-medium leading-snug text-foreground">
               «{PROFESSIONAL_SCRIPT}»

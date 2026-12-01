@@ -22,6 +22,27 @@ describe("resolveAuthMode", () => {
 });
 
 describe("sanitizePostAuthRedirect", () => {
+  it.each([
+    "/\\evil.example",
+    "/%5cevil.example",
+    "/%2fevil.example",
+    "/\t/evil.example",
+    "/\n/evil.example",
+    "/%0d%0aLocation:evil.example",
+    "/%invalid",
+  ])("rejects unsafe or malformed redirect %j", (next) => {
+    expect(sanitizePostAuthRedirect(next)).toBe("/inicio");
+    expect(buildOAuthCallbackUrl("https://migajas.org", next)).toBe(
+      "https://migajas.org/auth/callback",
+    );
+    expect(resolveAuthCallbackRedirect(next, null)).toBe("/inicio");
+  });
+
+  it("preserves internal paths with query and fragment", () => {
+    const next = "/learn/nivel-1?from=login#lecciones";
+    expect(sanitizePostAuthRedirect(next)).toBe(next);
+  });
+
   it("allows internal relative paths", () => {
     expect(sanitizePostAuthRedirect("/learn")).toBe("/learn");
     expect(sanitizePostAuthRedirect("/onboarding")).toBe("/onboarding");

@@ -3,7 +3,7 @@ import { getLevels } from "@/lib/domain/exercises";
 import { SEO_COPY, findForbiddenMarketingPhrases } from "@/lib/domain/brand-positioning";
 import { PROFESSIONAL_PAGE } from "@/lib/domain/professional-cycle";
 
-const DEFAULT_SITE_URL = "https://migajas.vercel.app";
+const DEFAULT_SITE_URL = "https://migajas.org";
 
 export function getSiteUrl(): string {
   return (
@@ -23,7 +23,8 @@ export const ROBOTS_DISALLOW_PREFIXES = [
   "/inicio",
   "/catalog",
   "/levels",
-  "/profesional",
+  "/profesional$",
+  "/profesional/",
   "/primera-racion",
 ] as const;
 

@@ -1,7 +1,7 @@
 export const LEGAL_VERSIONS = {
-  privacy_policy: "2026-09-16",
+  privacy_policy: "2026-12-01",
   cookie_notice: "2026-11-11",
-  terms_of_service: "2026-09-16",
+  terms_of_service: "2026-12-01",
   health_data: "2026-07-23",
 } as const;
 

@@ -78,45 +78,9 @@ export async function signInWithEmail(
 
 export async function signUpWithEmail(
   _prevState: EmailAuthState,
-  formData: FormData,
+  _formData: FormData,
 ): Promise<EmailAuthState> {
-  if (!isSupabaseConfigured()) {
-    return { error: "Supabase no está configurado." };
-  }
-
-  const email = String(formData.get("email") ?? "").trim();
-  const password = String(formData.get("password") ?? "");
-  const nextPath = sanitizePostAuthRedirect(
-    String(formData.get("next") ?? ""),
-    "/inicio",
-  );
-
-  if (!email || !password) {
-    return { error: "Introduce correo y contraseña." };
-  }
-
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: buildOAuthCallbackUrl(authOrigin(), "/auth/confirmed"),
-    },
-  });
-
-  if (error) {
-    return { error: mapAuthError(error.message) };
-  }
-
-  if (data.session) {
-    await finalizeAuthenticatedSession(nextPath);
-    return {};
-  }
-
-  return {
-    message:
-      "Te hemos enviado un correo de confirmación. Revisa tu bandeja de entrada para activar la cuenta.",
-  };
+  return { error: "El registro de nuevas cuentas está cerrado durante la revisión profesional. Puedes explorar el curso como invitado." };
 }
 
 export async function requestPasswordReset(

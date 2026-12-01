@@ -17,7 +17,7 @@ export function HomeProfessionalBand() {
         href={PROFESSIONAL_PAGE.path}
         className="mt-5 inline-block text-sm font-medium text-sage-strong underline-offset-4 hover:text-foreground hover:underline"
       >
-        Cómo indicar el curso →
+        Conocer la propuesta de revisión →
       </Link>
     </section>
   );

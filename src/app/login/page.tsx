@@ -18,7 +18,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
   const errorMessage =
     params.error === "config"
-      ? "Falta configurar Supabase. Copia .env.example a .env.local y añade tus claves."
+      ? "El acceso a tu cuenta no está disponible en este momento."
       : params.error === "auth"
         ? "No se pudo completar el inicio de sesión. Inténtalo de nuevo."
         : null;
@@ -35,7 +35,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                 Tu cuenta
               </h1>
               <p className="text-pretty text-muted">
-                Guarda tu progreso entre dispositivos con Google o con tu correo.
+                Acceso para cuentas existentes. El registro de nuevas cuentas está cerrado durante la revisión profesional.
               </p>
             </div>
 
@@ -60,8 +60,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               </div>
             ) : (
               <p className="mt-8 rounded-2xl bg-sage-light px-4 py-3 text-sm text-foreground">
-                El inicio de sesión requiere configurar Supabase en{" "}
-                <code className="text-xs">.env.local</code>.
+                El acceso a tu cuenta no está disponible en este momento. Puedes explorar el curso como invitado.
               </p>
             )}
 

@@ -16,22 +16,19 @@ export default function PrivacyPage() {
         <AppPageLayout className="prose prose-stone py-10">
           <h1 className="font-display">Política de privacidad</h1>
           <p className="text-sm text-muted">
-            Versión {LEGAL_VERSIONS.privacy_policy}. Última actualización: 16 de
-            septiembre de 2026.
+            Versión {LEGAL_VERSIONS.privacy_policy}. Última actualización: 1 de diciembre de 2026.
           </p>
           <p>
             Migajas es una herramienta educativa para aprender a estimar
-            carbohidratos. No es un dispositivo médico ni sustituye el consejo de
-            un profesional sanitario.
+            carbohidratos. Su contenido está pendiente de validación sanitaria independiente y no sustituye el consejo de un profesional sanitario.
           </p>
 
           <h2>Quién es el responsable</h2>
           <p>
-            En esta instancia pública ({siteUrl}), el responsable del
-            tratamiento es quien opera Migajas. Todavía no hay una sociedad
-            mercantil ni un NIF publicados. Para ejercer tus derechos usa
-            Configuración (exportar o borrar la cuenta). Tienes derecho a
-            reclamar ante la Agencia Española de Protección de Datos (
+            El responsable de Migajas ({siteUrl}) es Jose A. Hyeon.
+            Puedes contactar en <a href="mailto:hola@migajas.org">hola@migajas.org</a>{" "}
+            para consultas sobre tus datos y el ejercicio de tus derechos.
+            También puedes reclamar ante la Agencia Española de Protección de Datos ({" "}
             <a
               href="https://www.aepd.es"
               rel="noreferrer"
@@ -47,16 +44,13 @@ export default function PrivacyPage() {
             <li>Cuenta (email, nombre de perfil)</li>
             <li>Progreso del curso y preferencias de región</li>
             <li>
-              Datos de salud opcionales al activar el seguimiento personal (registro de
-              ingesta)
+              Datos de salud que usuarios existentes hayan registrado previamente. La incorporación de nuevos registros de seguimiento personal está suspendida
             </li>
             <li>
-              Si envías un informe a un profesional, una copia de ese resumen en
-              su perfil. El diario no se envía solo: lo mandas tú, después de
-              ver a quién va. En el diario ves quién tiene copias y puedes
-              marcar si es tu endocrino, médico de cabecera, enfermería o
-              nutricionista, y marcar si quieres que te recuerde el mes que
-              viene o todos los meses. Migajas no envía sola.
+              Copias de informes enviadas anteriormente a profesionales.
+              Los nuevos envíos y la lectura profesional están suspendidos.
+              Las copias existentes se conservan para que la persona que las envió
+              pueda consultarlas y retirar el acceso desde su cuenta.
             </li>
           </ul>
 
@@ -64,21 +58,31 @@ export default function PrivacyPage() {
           <ul>
             <li>Servicio educativo (art. 6.1.b)</li>
             <li>
-              Datos de salud del diario: consentimiento explícito (art. 9.2.a) al
-              activar el seguimiento personal
+              Datos de salud previamente aportados: consentimiento explícito (art. 9.2.a). Puedes retirarlo desde tu cuenta o escribiendo al contacto indicado
             </li>
             <li>
-              Cesión de un informe a un profesional: tu envío confirmado (art.
-              9.2.a). Puedes retirar el acceso a una persona concreta o, si
-              retiras el consentimiento de salud, borramos todas esas copias.
+              Informes compartidos anteriormente: el envío confirmado por la persona (art. 9.2.a). Puedes retirar el acceso o solicitar la supresión. No se admiten nuevos envíos durante esta fase.
             </li>
           </ul>
 
           <h2>Tus derechos</h2>
           <p>
             Puedes acceder, rectificar, exportar y solicitar la supresión de tus
-            datos desde Configuración si has iniciado sesión. También puedes
-            reclamar ante la AEPD.
+            datos desde Configuración si has iniciado sesión. También puedes solicitarlo en hola@migajas.org, pedir la limitación u oponerte al tratamiento cuando proceda y reclamar ante la AEPD.
+          </p>
+
+          <h2>Contacto y proveedores</h2>
+          <p>
+            El correo de contacto se recibe mediante el reenvío de Porkbun y se
+            gestiona en Gmail. La web utiliza Vercel para el alojamiento y
+            Supabase para la autenticación y los datos de las cuentas existentes.
+            No envíes historiales, informes ni otros datos de salud por correo.
+          </p>
+          <p>
+            Los datos de una cuenta se conservan mientras esta siga activa o
+            hasta que se solicite su supresión, con las limitaciones de las
+            obligaciones legales aplicables. Puedes consultar y retirar los
+            consentimientos y accesos previamente otorgados desde tu cuenta.
           </p>
 
           <h2>Cookies</h2>
@@ -96,14 +100,14 @@ export default function PrivacyPage() {
 
           <h2>Registro de consentimientos</h2>
           <p>
-            Si tienes cuenta, guardamos la fecha y versión del texto legal cuando
-            aceptas cookies o activas el seguimiento personal. Puedes exportar este
-            historial desde Configuración.
+            Si tienes cuenta, conservamos la fecha y versión de los textos
+            aceptados y tus decisiones de privacidad. Puedes exportar este
+            historial desde Configuración. Las nuevas activaciones del seguimiento
+            personal están suspendidas.
           </p>
 
           <p className="text-sm text-muted">
-            Plantilla operativa actualizada el 16 de septiembre de 2026. La
-            identidad mercantil completa se publicará con la primera licencia.
+            El registro de nuevas cuentas está cerrado. Los datos de cuentas existentes no se han borrado por el cambio de dominio. Esta información describe la fase actual de revisión del proyecto.
           </p>
 
           <p>

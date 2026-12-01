@@ -7,79 +7,79 @@ export const PROFESSIONAL_PAGE = {
   path: "/profesionales",
   title: "Para profesionales de la salud — Migajas",
   description:
-    "Curso de conteo de carbohidratos para indicar entre consultas. Para endocrinología, nutrición, atención primaria, educación diabetológica y programas públicos de salud.",
+    "Proyecto educativo de conteo de carbohidratos en revisión profesional. Buscamos orientación de profesionales sanitarios y asociaciones.",
   eyebrow: "Profesionales de la salud",
-  headline: "Tú indicas el curso. La consulta sigue siendo tuya.",
-  lead: "Migajas es un curso en la web para practicar el conteo de carbohidratos con la comida de cada país. Complementa la educación diabetológica; no la sustituye.",
+  headline: "Ayúdanos a revisar Migajas.",
+  lead: "Migajas es un proyecto educativo independiente para practicar el conteo de carbohidratos. El contenido todavía no cuenta con una validación sanitaria independiente. Buscamos revisión profesional antes de plantear un piloto.",
   ctaPrimary: "Ver el curso",
-  ctaSecondary: "Crear perfil profesional",
+  ctaSecondary: "Proponer una revisión",
   audienceHeading: "A quiénes nos dirigimos",
   audienceLead:
-    "Nos referimos a quien enseña el conteo en consulta y a las entidades públicas que coordinan esa educación. No a un directorio de citas.",
+    "Queremos contrastar el material con quienes enseñan el conteo de carbohidratos y con asociaciones y entidades que conocen las necesidades educativas.",
 } as const;
 
 export const PROFESSIONAL_AUDIENCES = [
   {
     title: "Endocrinología",
-    body: "Dejas la práctica del conteo entre visitas y, en la siguiente consulta, ves si la persona ha trabajado.",
+    body: "Revisión de la finalidad educativa, los límites del recurso y los posibles riesgos de interpretación.",
   },
   {
     title: "Nutrición clínica",
-    body: "Pones deberes entre citas: raciones y comida cotidiana, para que cada visita rinda más.",
+    body: "Revisión de fuentes, porciones, cantidades y coherencia entre lecciones, ejercicios y fichas.",
   },
   {
     title: "Medicina de familia o de cabecera",
-    body: "Indicas el curso cuando no hay tiempo en consulta para enseñar raciones.",
+    body: "Orientación sobre las necesidades de aprendizaje y la claridad del material.",
   },
   {
     title: "Enfermería y educación diabetológica",
-    body: "Complementas el taller presencial con un hilo de cinco niveles que la persona sigue en casa.",
+    body: "Revisión del lenguaje, la progresión y las dificultades habituales al aprender a contar raciones.",
   },
   {
     title: "Entidades públicas de salud",
-    body: "Ministerios, servicios de salud y programas de crónicos ven cifras agregadas y anónimas: cuántas personas empezaron y cuántas aprobaron el nivel 1. Invierten en prevención y en educación, no en un listado de consultas.",
+    body: "Exploración del interés educativo y de los requisitos de una posible evaluación futura. Los paneles y las estadísticas institucionales no están disponibles.",
   },
 ] as const;
 
 export const PROFESSIONAL_CYCLE_STEPS = [
   {
-    title: "Primera consulta",
-    body: "Indicas el curso: un enlace o un código QR. Es la tarea entre visitas.",
+    title: "Alcance de la revisión",
+    body: "Indicas qué materiales y aspectos puedes revisar desde tu experiencia profesional.",
   },
   {
-    title: "Entre consultas",
-    body: "La persona recorre los cinco niveles a su ritmo, con la comida de su país.",
+    title: "Exploración del material",
+    body: "La persona revisora explora el curso como invitada y puede solicitar una muestra de las lecciones y sus fuentes.",
   },
   {
-    title: "Siguiente consulta",
-    body: "Preguntas en qué nivel va. Si ha activado el diario de conteo de carbohidratos, puede enviarte un informe.",
+    title: "Observaciones",
+    body: "Preguntas y observaciones sobre el contenido se comentan con el equipo por correo, sin datos de pacientes.",
   },
   {
-    title: "El programa",
-    body: "Quien coordina el servicio ve cifras agregadas y anónimas: cuántas personas empezaron y cuántas aprobaron el nivel 1.",
+    title: "Próximos pasos",
+    body: "Quien coordina la revisión reúne las observaciones para corregir el material antes de plantear un piloto.",
   },
 ] as const;
 
 /** Complementos de «el profesional puede». Infinitivos paralelos. */
 export const PROFESSIONAL_CAN = [
-  "Indicar el curso, como hoy indica la educación alimentaria.",
-  "Preguntar en la siguiente visita: «¿En qué nivel vas?»",
-  "Revisar el contenido del curso y los informes que la persona le envíe.",
-  "Escribir al equipo de Migajas desde su perfil.",
+  "Explorar las lecciones y los ejercicios como invitado.",
+  "Señalar dudas, discrepancias y posibles riesgos del contenido.",
+  "Solicitar una muestra del material y sus fuentes para una revisión.",
+  "Contactar con el equipo en hola@migajas.org.",
 ] as const;
 
 /** Predicados de «Migajas no…». Tercera persona, mismas formas. */
 export const PROFESSIONAL_CANNOT = [
-  "No abre el diario de conteo de carbohidratos sin el consentimiento de la persona.",
+  "No permite nuevos registros en el diario de conteo de carbohidratos ni el intercambio de informes durante esta fase.",
   "No envía datos a la historia clínica.",
   "No indica dosis ni modifica el tratamiento.",
 ] as const;
 
 export const PROFESSIONAL_SCRIPT =
-  "Te dejo Migajas, un curso corto para practicar las raciones con comida local. No sustituye lo que hablamos hoy. Empieza por el nivel 1; en la próxima consulta me dices cómo te fue.";
+  "Estamos preparando la revisión profesional de Migajas, un proyecto educativo con comida local. Nos gustaría conocer tu opinión sobre el enfoque y qué materiales convendría revisar antes de plantear un piloto.";
 
 export const PROFESSIONAL_NOT_DIRECTORY =
-  "Migajas no publica un directorio de profesionales ni concierta citas. Quien enseña entra para indicar la práctica, no para anunciarse.";
+  "Migajas no publica un directorio de profesionales ni concierta citas. Los nuevos perfiles profesionales, los informes y la mensajería interna están suspendidos.";
 
 export const CONSULT_VISIT_COPY = {
   title: "Para tu próxima consulta",
