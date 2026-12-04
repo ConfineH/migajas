@@ -143,7 +143,7 @@ push(
   "3. Plato compuesto → **receta estándar Migajas** (**R**), solo fin educativo.",
 );
 push("4. Raciones ES: **10 g HC = 1 ración**.");
-push("5. HC **totales** por defecto (sin restar fibra automáticamente).");
+push("5. En el etiquetado europeo, los hidratos declarados ya no incluyen la fibra; no se resta otra vez.");
 push(
   "6. Revisión periódica; estado actual: **pendiente de firma externa** (`pending_external`).",
 );
@@ -237,7 +237,7 @@ push("");
 push("### HC y fibra");
 push("");
 push(
-  "Migajas cuenta **HC totales** por defecto. HC netos solo si el equipo de salud lo indica; el criterio varía según país, etiquetado y protocolo educativo.",
+  "En una etiqueta europea, la línea de hidratos de carbono no incluye la fibra. Migajas cuenta esos hidratos declarados y no resta la fibra otra vez. El ejemplo del curso es hipotético mientras la ficha real siga en revisión.",
 );
 push("");
 push("### Moduladores");

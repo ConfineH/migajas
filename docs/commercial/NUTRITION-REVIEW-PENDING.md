@@ -16,11 +16,13 @@ Puede contestar en el mismo documento, al lado de cada caso.
 
 ### Pan integral, 100 g
 
-- La lección y dos preguntas del examen dicen: **45 g de hidratos** y **8 g de fibra**. Si no se resta la fibra, son **4,5 raciones**. Si se resta, **37 g y 3,7 raciones**. El curso enseña a contar los hidratos totales y, en esa misma lección, muestra también la cuenta neta.
-- La ficha guardada en el archivo del catálogo dice **43 g de hidratos** en 100 g y 8 g de fibra en esa porción. La nota cita la tabla de raciones de Murillo (3ª ed.) y BEDCA, sin número de ficha.
-- La base de datos de la que sale el curso en la web se cargó con **45 g** y la nota «8 g de fibra por 100 g (BEDCA)». El 27 de noviembre de 2026 esa cifra de 45 g seguía en producción. No la hemos vuelto a leer.
+El alumno ya no ve el pan integral como ejemplo de restar la fibra. La lección explica el etiquetado europeo: la línea de hidratos no incluye la fibra, así que no se descuenta otra vez. El ejemplo que ve es una etiqueta hipotética (40 g de hidratos y 8 g de fibra por 100 g, porción de 100 g, 4 raciones). No es una ficha del catálogo y no elige entre 43 g y 45 g.
 
-Decida si el total que debe puntuar el examen es 43 g o 45 g, y si los 8 g de fibra van con esa cantidad.
+Las dos preguntas antiguas siguen guardadas, fuera del examen, con la respuesta que tenían: 3,7 raciones si se restaba la fibra, y 4,5 raciones con los 45 g sin restar. Así un intento ya guardado no cambia de sentido. Las preguntas nuevas usan otras etiquetas hipotéticas.
+
+La ficha del catálogo no se ha tocado. Sigue diciendo **43 g de hidratos** en 100 g y 8 g de fibra en esa porción. La nota cita la tabla de raciones de Murillo (3ª ed.) y BEDCA, sin número de ficha. La base de datos de la que salió el curso se cargó con **45 g** y la nota «8 g de fibra por 100 g (BEDCA)». El 27 de noviembre de 2026 esa cifra de 45 g seguía en producción. No la hemos vuelto a leer y no hemos elegido un número.
+
+Decida si la ficha puede enseñarse, si hay que quitarla, o qué cantidad y qué fuente deben quedar. Esta corrección no cierra esa decisión.
 
 ### Uvas
 
@@ -114,7 +116,7 @@ No forma parte de lo que tiene que leer el dietista.
 
 | Caso | Pregunta o paso | Ficha |
 | --- | --- | --- |
-| Pan 45 g frente a 43 g | Lección `l1-lesson-4`, paso `l1-lesson-4-s3`. Preguntas `ex-l1-4-fiber-net-carbs` y `n1-ex10` | `pan-integral-100g` |
+| Pan 45 g frente a 43 g | La lección ya no usa el pan como cifra. Preguntas retiradas `ex-l1-4-fiber-net-carbs` (respuesta 3,7) y `n1-ex10` (respuesta 4,5). En su lugar, `ex-l1-4-eu-label-carbs` y `n1-ex10-eu-label`, etiquetas hipotéticas | `pan-integral-100g` sin cambios |
 | Uvas 18 g frente a 15 g | `n3-ex6`. Lección `l3-lesson-2` | `uvas` |
 | Pasta 35 g frente a 31 g | `n2-ex4` | `pasta-cocida-140g` |
 | Fabada 30 g frente a 35 g | `n4-ex6`. Lección `l4-lesson-2` | `es-fabada` |

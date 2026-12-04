@@ -38,16 +38,22 @@ patchStep("l1-lesson-3", "l1-lesson-3-s1", {
 
 // --- Fiber ---
 patchLesson("l1-lesson-4", {
-  title: "Fibra y carbohidratos: qué usa Migajas",
+  title: "Fibra en el etiquetado europeo",
   summary:
-    "Migajas cuenta HC totales por defecto. Los HC netos (restar fibra) solo si tu equipo de salud te lo indica; el criterio varía según país, etiquetado y protocolo educativo.",
+    "En una etiqueta europea la fibra no está dentro de los hidratos declarados. Migajas no la resta otra vez. El ejemplo es hipotético y no cambia las fichas del catálogo.",
 });
 patchStep("l1-lesson-4", "l1-lesson-4-s2", {
-  body: "HC netos = HC totales − Fibra. Algunos equipos educativos los usan cuando la etiqueta separa la fibra. Si no hay criterio claro, los HC totales son la opción más segura y la que usa Migajas por defecto.",
+  title: "La etiqueta europea ya separa la fibra",
+  body: "En el etiquetado europeo, la línea «hidratos de carbono» no incluye la fibra. La fibra va en su propia línea. Restar esa fibra de los hidratos ya declarados los cuenta de menos. Migajas cuenta los hidratos declarados.",
+});
+patchStep("l1-lesson-4", "l1-lesson-4-s3", {
+  title: "Ejemplo hipotético de etiqueta",
+  body: "Etiqueta europea hipotética, por 100 g: hidratos de carbono 40 g y fibra 8 g. Si comes 100 g, cuentas 40 g, que son 4 raciones. No calcules 40 − 8. No es la ficha de ningún alimento del catálogo.",
+  foodId: undefined,
 });
 patchStep("l1-lesson-4", "l1-lesson-4-s4", {
-  title: "Recomendación para Migajas",
-  body: "Contamos HC totales (sin restar fibra) para simplificar y alinear con muchos programas en España. Si tu equipo de salud te indica restar fibra (a veces en diabetes tipo 1 con insulina), sigue su protocolo: no hay una regla universal.",
+  title: "Qué cuenta Migajas",
+  body: "Con una etiqueta europea contamos los hidratos declarados y no volvemos a descontar la fibra. Si tu equipo de salud te da otra pauta para tu caso, sigue esa pauta. Las fichas del catálogo siguen pendientes de revisión profesional y esta lección no les asigna una cifra nueva.",
 });
 
 // --- Vegetables policy ---

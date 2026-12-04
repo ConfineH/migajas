@@ -22,7 +22,7 @@ export function buildReferenceTips(
     `En ${regionName}: ${exchangeUnitG} g de HC = 1 ración.`,
     `Puedes usar medios: ${half} g = 0,5 raciones, ${oneAndHalf} g = 1,5 raciones.`,
     "Los moduladores (pollo, huevo, pescado, aceite) no aportan raciones de HC; pueden modificar la respuesta glucémica en comidas mixtas.",
-    "Migajas cuenta HC totales por defecto; restar fibra solo si tu equipo de salud lo indica (no hay una regla universal).",
+    "En una etiqueta europea, cuenta los hidratos declarados. La fibra va en otra línea y no se resta otra vez.",
     "Verduras de bajo HC en porción habitual suelen no contabilizarse; brócoli o judías en ración generosa sí pueden contar (mira la ficha).",
     "Grasas y proteínas pueden retrasar la subida de glucosa 2-4 horas (pizza, frituras, menús mixtos).",
     "El alcohol aporta HC y puede causar hipoglucemia tardía (6-12 h después). Vigila la glucosa.",
