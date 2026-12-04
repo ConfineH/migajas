@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -16,8 +16,22 @@ import {
 const ROOT = join(__dirname, "..", "..");
 
 describe("seo", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it("resolves site URL from env or default", () => {
     expect(getSiteUrl()).toMatch(/^https:\/\//);
+  });
+
+  it("canonicalizes a stale legacy production URL", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://migajas.vercel.app/");
+    expect(getSiteUrl()).toBe("https://migajas.org");
+    const meta = buildPageMetadata(PUBLIC_PAGE_SEO.learn);
+    expect(meta.alternates?.canonical).toBe("https://migajas.org/learn");
+    expect(meta.openGraph).toMatchObject({
+      url: "https://migajas.org/learn",
+    });
   });
 
   it("lists public funnel pages in sitemap", () => {

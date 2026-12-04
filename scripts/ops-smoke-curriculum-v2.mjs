@@ -3,7 +3,7 @@
  * Post-deploy smoke: Spain curriculum v2 markers (nivel 1 + nivel 4).
  * Usage: node scripts/ops-smoke-curriculum-v2.mjs [baseUrl]
  */
-const site = process.argv[2] ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://migajas.vercel.app";
+const site = process.argv[2] ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://migajas.org";
 
 function check(name, ok, detail) {
   console.log(`${ok ? "OK" : "FAIL"}  ${name}${detail ? ` — ${detail}` : ""}`);

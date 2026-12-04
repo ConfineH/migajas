@@ -1,5 +1,7 @@
 const PROJECT_REF = "tqxxdajuguthwljzmqfe";
-const SITE_URL = "https://migajas.vercel.app";
+const CANONICAL_SITE_URL = "https://migajas.org";
+const LEGACY_SITE_URL = "https://migajas.vercel.app";
+const LOCAL_SITE_URL = "http://localhost:3000";
 
 import fs from "node:fs";
 import path from "node:path";
@@ -35,6 +37,19 @@ async function main() {
   loadDotEnv(path.join(process.cwd(), ".env.supabase"));
   loadDotEnv(path.join(process.cwd(), ".env.local"));
 
+  const apply = process.argv.includes("--apply");
+  if (!apply) {
+    console.log("Dry run. No se modifica el proyecto Supabase.");
+    console.log(`- Site URL: ${CANONICAL_SITE_URL}`);
+    console.log(
+      `- Redirect URLs: ${CANONICAL_SITE_URL}/**, ${LEGACY_SITE_URL}/**, ${LOCAL_SITE_URL}/**`,
+    );
+    console.log(
+      "Para escribir en el proyecto en vivo, después de revisar el checklist: node scripts/configure-auth-urls.mjs --apply",
+    );
+    return;
+  }
+
   const accessToken = process.env.SUPABASE_ACCESS_TOKEN;
   if (!accessToken) {
     console.error(
@@ -45,8 +60,12 @@ async function main() {
   }
 
   const basePayload = {
-    site_url: SITE_URL,
-    uri_allow_list: `${SITE_URL}/**,http://localhost:3000/**`,
+    site_url: CANONICAL_SITE_URL,
+    uri_allow_list: [
+      `${CANONICAL_SITE_URL}/**`,
+      `${LEGACY_SITE_URL}/**`,
+      `${LOCAL_SITE_URL}/**`,
+    ].join(","),
     external_email_enabled: true,
     mailer_autoconfirm: false,
     password_min_length: 10,
@@ -76,7 +95,7 @@ async function main() {
   }
 
   console.log("Auth configurado para Migajas:");
-  console.log(`- Site URL: ${SITE_URL}`);
+  console.log(`- Site URL: ${CANONICAL_SITE_URL}`);
   console.log(`- Redirect URLs: ${payload.uri_allow_list}`);
   console.log("- Confirmación por email: activa");
   console.log(`- Longitud mínima de contraseña: ${payload.password_min_length}`);

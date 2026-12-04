@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { getLevels } from "@/lib/domain/exercises";
 import { SEO_COPY, findForbiddenMarketingPhrases } from "@/lib/domain/brand-positioning";
+import { resolvePublicSiteUrl } from "@/lib/domain/canonical-host";
 import { PROFESSIONAL_PAGE } from "@/lib/domain/professional-cycle";
 
-const DEFAULT_SITE_URL = "https://migajas.org";
-
 export function getSiteUrl(): string {
-  return (
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? DEFAULT_SITE_URL
-  );
+  return resolvePublicSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 }
 
 /** Paths blocked in robots.txt (prefix match). */

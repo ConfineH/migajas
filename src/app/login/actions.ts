@@ -7,6 +7,7 @@ import {
   getAuthSiteOrigin,
   sanitizePostAuthRedirect,
 } from "@/lib/domain/auth";
+import { getSiteUrl } from "@/lib/domain/seo";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 
@@ -33,7 +34,7 @@ function mapAuthError(message: string): string {
 }
 
 function authOrigin(): string {
-  return getAuthSiteOrigin(process.env.NEXT_PUBLIC_SITE_URL);
+  return getAuthSiteOrigin(getSiteUrl());
 }
 
 export async function signOut() {

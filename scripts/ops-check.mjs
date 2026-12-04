@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECT_REF = "tqxxdajuguthwljzmqfe";
-const EXPECTED_SITE = "https://migajas.vercel.app";
+const CANONICAL_SITE = "https://migajas.org";
+const LEGACY_SITE = "https://migajas.vercel.app";
 
 function loadEnvFile(filePath) {
   const env = {};
@@ -68,13 +69,35 @@ async function main() {
     remoteOk = check("Supabase auth health", false, String(error)) && false;
   }
 
+  const configuredSite = local.NEXT_PUBLIC_SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL;
+  if (configuredSite?.includes("migajas.vercel.app")) {
+    console.log(
+      "INFO  NEXT_PUBLIC_SITE_URL still uses migajas.vercel.app. Metadata falls back to https://migajas.org, but production and preview should be set to https://migajas.org and redeployed.",
+    );
+  }
+
   console.log("\n=== Production URL ===");
   let siteOk = true;
   try {
-    const response = await fetch(EXPECTED_SITE, { redirect: "follow" });
-    siteOk = check("Vercel site responds", response.ok, `${EXPECTED_SITE} (${response.status})`) && siteOk;
+    const response = await fetch(CANONICAL_SITE, { redirect: "manual" });
+    siteOk = check("Canonical site responds", response.ok, `${CANONICAL_SITE} (${response.status})`) && siteOk;
   } catch (error) {
-    siteOk = check("Vercel site responds", false, String(error)) && false;
+    siteOk = check("Canonical site responds", false, String(error)) && false;
+  }
+
+  try {
+    const legacy = await fetch(LEGACY_SITE, { redirect: "manual" });
+    const location = legacy.headers.get("location") ?? "";
+    const redirects =
+      (legacy.status === 308 || legacy.status === 301) &&
+      location.startsWith(`${CANONICAL_SITE}/`);
+    console.log(
+      redirects
+        ? `OK  Legacy host redirect — ${legacy.status} ${location}`
+        : `INFO  Legacy host redirect pending deploy — ${LEGACY_SITE} returned ${legacy.status}`,
+    );
+  } catch (error) {
+    siteOk = check("Legacy host reachable", false, String(error)) && false;
   }
 
   console.log("\n=== Summary ===");

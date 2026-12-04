@@ -100,7 +100,7 @@ async function main() {
     local.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const serviceKey =
     local.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const site = local.NEXT_PUBLIC_SITE_URL ?? "https://migajas.vercel.app";
+  const site = local.NEXT_PUBLIC_SITE_URL ?? "https://migajas.org";
   const email = process.env.SMOKE_TEST_EMAIL ?? DEFAULT_EMAIL;
   const password = process.env.SMOKE_TEST_PASSWORD ?? DEFAULT_PASSWORD;
 

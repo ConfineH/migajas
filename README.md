@@ -22,17 +22,18 @@ npm run build    # build de producción
 ### Variables de entorno
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://migajas.vercel.app   # enlaces de auth en producción
+NEXT_PUBLIC_SITE_URL=https://migajas.org          # origen canónico y enlaces de auth en producción
 ADMIN_EMAILS=tu@email.com                          # editores de contenido
 SUPABASE_SERVICE_ROLE_KEY=...                      # escrituras en Supabase (solo servidor)
 ```
 
-Para alinear URLs de confirmación y recuperación en Supabase:
+Para revisar las URLs de confirmación y recuperación en Supabase sin escribir en el proyecto:
 
 ```bash
-# .env.supabase con SUPABASE_ACCESS_TOKEN (no commitear)
 node scripts/configure-auth-urls.mjs
 ```
+
+`--apply` sí modifica Auth del proyecto en vivo. No lanzarlo hasta completar el checklist de `docs/commercial/DEPLOYMENT.md`.
 
 ## Estructura
 

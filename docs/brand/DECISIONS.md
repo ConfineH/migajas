@@ -137,7 +137,7 @@ Formato: decisión → contexto → estado → desviaciones conocidas.
 | ID | Tema | Notas |
 |----|------|-------|
 | P-01 | Cuenta Instagram creada y batch-01 publicado | Depende de plantillas HTML + fotos |
-| P-02 | Dominio propio + Search Console verificado | Hoy `migajas.vercel.app` |
+| P-02 | Dominio propio + Search Console verificado | `https://migajas.org` es el origen canónico (`www` ya redirige al ápice). Falta verificar la propiedad en Search Console y enviar el sitemap. |
 | P-03 | `docs/brand/CREATIVE-PRODUCTION.md` → guardar HTML Post-01 en repo | Opcional: `docs/social/post-01/` |
 | P-04 | Serie "En la mesa" (comer fuera) | Propuesta; no en v0.1 |
 | P-05 | Renombrar `BRAND_CANVA_TEMPLATES` → `BRAND_VISUAL_TEMPLATES` | Cosmético |

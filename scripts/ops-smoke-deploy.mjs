@@ -47,7 +47,7 @@ async function setDominicanOnboarding(site) {
 
 async function main() {
   const local = loadEnvFile(path.join(root, ".env.local"));
-  const site = local.NEXT_PUBLIC_SITE_URL ?? "https://migajas.vercel.app";
+  const site = local.NEXT_PUBLIC_SITE_URL ?? "https://migajas.org";
 
   console.log(`=== Deploy smoke (${site}) ===`);
   let ok = true;
