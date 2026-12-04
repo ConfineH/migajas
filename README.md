@@ -33,7 +33,7 @@ Para revisar las URLs de confirmación y recuperación en Supabase sin escribir 
 node scripts/configure-auth-urls.mjs
 ```
 
-`--apply` sí modifica Auth del proyecto en vivo. No lanzarlo hasta completar el checklist de `docs/commercial/DEPLOYMENT.md`.
+`--apply` lee la allow list y escribe solo `site_url` y `uri_allow_list`, conservando las entradas que ya estén. No lanzarlo hasta completar el checklist de `docs/commercial/DEPLOYMENT.md`.
 
 ## Estructura
 

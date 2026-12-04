@@ -1,10 +1,14 @@
-const PROJECT_REF = "tqxxdajuguthwljzmqfe";
-const CANONICAL_SITE_URL = "https://migajas.org";
-const LEGACY_SITE_URL = "https://migajas.vercel.app";
-const LOCAL_SITE_URL = "http://localhost:3000";
-
 import fs from "node:fs";
 import path from "node:path";
+import {
+  CANONICAL_SITE_URL,
+  LEGACY_SITE_URL,
+  LOCAL_SITE_URL,
+  REQUIRED_AUTH_REDIRECTS,
+  buildAuthUrlPatch,
+} from "./auth-redirect-urls.mjs";
+
+const PROJECT_REF = "tqxxdajuguthwljzmqfe";
 
 function loadDotEnv(filePath) {
   if (!fs.existsSync(filePath)) return;
@@ -17,6 +21,20 @@ function loadDotEnv(filePath) {
     const value = trimmed.slice(index + 1).trim();
     if (key && value && !process.env[key]) process.env[key] = value;
   }
+}
+
+async function readAuthConfig(accessToken) {
+  const response = await fetch(
+    `https://api.supabase.com/v1/projects/${PROJECT_REF}/config/auth`,
+    {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    },
+  );
+  const body = await response.text();
+  if (!response.ok) {
+    throw new Error(`No se pudo leer Auth (${response.status}).`);
+  }
+  return JSON.parse(body);
 }
 
 async function patchAuth(accessToken, payload) {
@@ -33,16 +51,27 @@ async function patchAuth(accessToken, payload) {
   );
 }
 
+function printUrlPlan() {
+  console.log(`- Site URL: ${CANONICAL_SITE_URL}`);
+  console.log("- Allow list que debe seguir presente:");
+  for (const entry of REQUIRED_AUTH_REDIRECTS) {
+    console.log(`  ${entry}`);
+  }
+  console.log(
+    "- Cualquier otra entrada ya configurada se conserva. El parche no incluye política de contraseñas.",
+  );
+}
+
 async function main() {
   loadDotEnv(path.join(process.cwd(), ".env.supabase"));
   loadDotEnv(path.join(process.cwd(), ".env.local"));
 
   const apply = process.argv.includes("--apply");
   if (!apply) {
-    console.log("Dry run. No se modifica el proyecto Supabase.");
-    console.log(`- Site URL: ${CANONICAL_SITE_URL}`);
+    console.log("Dry run. No se llama a Supabase y no se modifica Auth.");
+    printUrlPlan();
     console.log(
-      `- Redirect URLs: ${CANONICAL_SITE_URL}/**, ${LEGACY_SITE_URL}/**, ${LOCAL_SITE_URL}/**`,
+      `Referencia local que también se conserva: ${LOCAL_SITE_URL}/** y el alias ${LEGACY_SITE_URL}/**.`,
     );
     console.log(
       "Para escribir en el proyecto en vivo, después de revisar el checklist: node scripts/configure-auth-urls.mjs --apply",
@@ -59,56 +88,19 @@ async function main() {
     process.exit(1);
   }
 
-  const basePayload = {
-    site_url: CANONICAL_SITE_URL,
-    uri_allow_list: [
-      `${CANONICAL_SITE_URL}/**`,
-      `${LEGACY_SITE_URL}/**`,
-      `${LOCAL_SITE_URL}/**`,
-    ].join(","),
-    external_email_enabled: true,
-    mailer_autoconfirm: false,
-    password_min_length: 10,
-    security_update_password_require_reauthentication: true,
-  };
-
-  let payload = { ...basePayload, password_hibp_enabled: true };
-  let response = await patchAuth(accessToken, payload);
-  let body = await response.text();
-
-  if (
-    !response.ok &&
-    response.status === 402 &&
-    body.includes("leaked password")
-  ) {
-    console.warn(
-      "HIBP no disponible en este plan (Pro+). Aplicando el resto de la política de contraseñas…",
-    );
-    payload = basePayload;
-    response = await patchAuth(accessToken, payload);
-    body = await response.text();
-  }
+  const current = await readAuthConfig(accessToken);
+  const payload = buildAuthUrlPatch(current.uri_allow_list);
+  const response = await patchAuth(accessToken, payload);
+  const body = await response.text();
 
   if (!response.ok) {
     console.error("Error configurando Auth:", response.status, body);
     process.exit(1);
   }
 
-  console.log("Auth configurado para Migajas:");
-  console.log(`- Site URL: ${CANONICAL_SITE_URL}`);
+  console.log("Auth: solo se actualizan las URLs.");
+  console.log(`- Site URL: ${payload.site_url}`);
   console.log(`- Redirect URLs: ${payload.uri_allow_list}`);
-  console.log("- Confirmación por email: activa");
-  console.log(`- Longitud mínima de contraseña: ${payload.password_min_length}`);
-  console.log(
-    `- Reautenticación al cambiar contraseña: ${payload.security_update_password_require_reauthentication ? "activa" : "inactiva"}`,
-  );
-  if ("password_hibp_enabled" in payload && payload.password_hibp_enabled) {
-    console.log("- Protección contraseñas filtradas (HIBP): activa");
-  } else {
-    console.log(
-      "- Protección contraseñas filtradas (HIBP): no disponible en plan Free",
-    );
-  }
 }
 
 main().catch((error) => {

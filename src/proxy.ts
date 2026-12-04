@@ -4,6 +4,7 @@ import { updateSession } from "@/lib/supabase/middleware";
 
 export async function proxy(request: NextRequest) {
   const redirectUrl = legacyProductionRedirectUrl({
+    method: request.method,
     host: request.headers.get("host"),
     forwardedHost: request.headers.get("x-forwarded-host"),
     pathname: request.nextUrl.pathname,

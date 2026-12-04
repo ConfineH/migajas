@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
+import { buildOAuthCallbackUrl } from "@/lib/domain/auth";
 import {
   CANONICAL_SITE_URL,
+  authCallbackOrigin,
   isLegacyRedirectExemptPath,
   isSupabaseAuthCookie,
   legacyProductionRedirectUrl,
@@ -123,6 +125,24 @@ describe("legacyProductionRedirectUrl", () => {
     ).toBeNull();
   });
 
+  it("redirects only GET and HEAD navigations", () => {
+    const base = {
+      host: "migajas.vercel.app",
+      pathname: "/login/forgot-password",
+      search: "",
+      cookieNames: [],
+    };
+    expect(legacyProductionRedirectUrl({ ...base, method: "GET" })).toBe(
+      "https://migajas.org/login/forgot-password",
+    );
+    expect(legacyProductionRedirectUrl({ ...base, method: "HEAD" })).toBe(
+      "https://migajas.org/login/forgot-password",
+    );
+    for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
+      expect(legacyProductionRedirectUrl({ ...base, method })).toBeNull();
+    }
+  });
+
   it("does not redirect a browser that still has a Supabase auth cookie", () => {
     expect(isSupabaseAuthCookie("sb-tqxxdajuguthwljzmqfe-auth-token.0")).toBe(
       true,
@@ -160,6 +180,18 @@ describe("proxy legacy host redirect", () => {
     expect(response.headers.get("vary")).toBe("Cookie");
   });
 
+  it("leaves a POST server action on the alias", async () => {
+    const request = new NextRequest(
+      "https://migajas.vercel.app/login/forgot-password",
+      { method: "POST", headers: { host: "migajas.vercel.app" } },
+    );
+
+    const response = await proxy(request);
+
+    expect(response.status).not.toBe(308);
+    expect(response.headers.get("location")).toBeNull();
+  });
+
   it("continues on the canonical host", async () => {
     const request = new NextRequest("https://migajas.org/learn", {
       headers: { host: "migajas.org" },
@@ -169,5 +201,66 @@ describe("proxy legacy host redirect", () => {
 
     expect(response.status).not.toBe(308);
     expect(response.headers.get("location")).toBeNull();
+  });
+});
+
+const RESET_NEXT = "/auth/reset-password";
+const FICTIONAL_CODE = "fictional-pkce-code";
+
+describe("password recovery and PKCE hosts", () => {
+  it("sends a reset started on the canonical host back to that host", () => {
+    const origin = authCallbackOrigin({
+      requestHost: "migajas.org",
+      configuredSiteUrl: "https://migajas.vercel.app",
+    });
+    expect(buildOAuthCallbackUrl(origin, RESET_NEXT)).toBe(
+      "https://migajas.org/auth/callback?next=%2Fauth%2Freset-password",
+    );
+  });
+
+  it("sends a reset started on the alias back to the alias", () => {
+    const origin = authCallbackOrigin({
+      requestHost: "migajas.vercel.app",
+      configuredSiteUrl: "https://migajas.org",
+    });
+    expect(origin).toBe("https://migajas.vercel.app");
+    expect(buildOAuthCallbackUrl(origin, RESET_NEXT)).toBe(
+      "https://migajas.vercel.app/auth/callback?next=%2Fauth%2Freset-password",
+    );
+  });
+
+  it("keeps an old alias callback, including its code and next params", () => {
+    expect(
+      legacyProductionRedirectUrl({
+        method: "GET",
+        host: "migajas.vercel.app",
+        pathname: "/auth/callback",
+        search: `?code=${FICTIONAL_CODE}&next=%2Fauth%2Freset-password`,
+        cookieNames: ["sb-fictional-auth-token-code-verifier"],
+      }),
+    ).toBeNull();
+  });
+
+  it("keeps the reset page on the alias once the session cookie exists", () => {
+    expect(
+      legacyProductionRedirectUrl({
+        method: "GET",
+        host: "migajas.vercel.app",
+        pathname: "/auth/reset-password",
+        search: "",
+        cookieNames: ["sb-fictional-auth-token.0"],
+      }),
+    ).toBeNull();
+  });
+
+  it("pairs Google PKCE with the page origin on each host", () => {
+    expect(buildOAuthCallbackUrl("https://migajas.org", "/inicio")).toBe(
+      "https://migajas.org/auth/callback",
+    );
+    expect(
+      buildOAuthCallbackUrl("https://migajas.vercel.app", "/onboarding"),
+    ).toBe(
+      "https://migajas.vercel.app/auth/callback?next=%2Fonboarding",
+    );
   });
 });

@@ -1,13 +1,13 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { finalizeAuthenticatedSession } from "@/lib/auth-session";
 import {
   buildOAuthCallbackUrl,
-  getAuthSiteOrigin,
   sanitizePostAuthRedirect,
 } from "@/lib/domain/auth";
-import { getSiteUrl } from "@/lib/domain/seo";
+import { authCallbackOrigin } from "@/lib/domain/canonical-host";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 
@@ -33,8 +33,13 @@ function mapAuthError(message: string): string {
   return "No se pudo completar el inicio de sesión. Inténtalo de nuevo.";
 }
 
-function authOrigin(): string {
-  return getAuthSiteOrigin(getSiteUrl());
+async function authOrigin(): Promise<string> {
+  const headerStore = await headers();
+  return authCallbackOrigin({
+    requestHost: headerStore.get("host"),
+    forwardedHost: headerStore.get("x-forwarded-host"),
+    configuredSiteUrl: process.env.NEXT_PUBLIC_SITE_URL,
+  });
 }
 
 export async function signOut() {
@@ -99,7 +104,7 @@ export async function requestPasswordReset(
 
   const supabase = await createClient();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: buildOAuthCallbackUrl(authOrigin(), "/auth/reset-password"),
+    redirectTo: buildOAuthCallbackUrl(await authOrigin(), "/auth/reset-password"),
   });
 
   if (error) {

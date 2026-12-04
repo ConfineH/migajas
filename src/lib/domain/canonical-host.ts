@@ -54,7 +54,10 @@ export function isLegacyRedirectExemptPath(pathname: string): boolean {
   );
 }
 
+const REDIRECT_METHODS = new Set(["GET", "HEAD"]);
+
 export interface LegacyHostRedirectInput {
+  method?: string;
   host: string | null;
   forwardedHost?: string | null;
   pathname: string;
@@ -70,6 +73,9 @@ export interface LegacyHostRedirectInput {
 export function legacyProductionRedirectUrl(
   input: LegacyHostRedirectInput,
 ): string | null {
+  const method = (input.method ?? "GET").toUpperCase();
+  if (!REDIRECT_METHODS.has(method)) return null;
+
   const hostname =
     hostnameFromHeader(input.host) ??
     hostnameFromHeader(input.forwardedHost);
@@ -88,4 +94,30 @@ export function legacyProductionRedirectUrl(
       : `?${input.search}`
     : "";
   return `${destination.origin}${destination.pathname}${search}`;
+}
+
+/**
+ * Origin that must receive the PKCE callback. The verifier cookie is stored
+ * on the host that handled the request, so a reset started on the legacy
+ * alias has to come back to that alias. Other hosts use the public site URL.
+ */
+export function authCallbackOrigin(input: {
+  requestHost: string | null;
+  forwardedHost?: string | null;
+  configuredSiteUrl?: string | null;
+}): string {
+  const hostname =
+    hostnameFromHeader(input.requestHost) ??
+    hostnameFromHeader(input.forwardedHost);
+  if (hostname === LEGACY_PRODUCTION_HOST) {
+    return `https://${LEGACY_PRODUCTION_HOST}`;
+  }
+  if (hostname === "migajas.org" || hostname === "www.migajas.org") {
+    return CANONICAL_SITE_URL;
+  }
+  const rawHost = input.requestHost?.split(",")[0]?.trim();
+  if ((hostname === "localhost" || hostname === "127.0.0.1") && rawHost) {
+    return `http://${rawHost}`;
+  }
+  return resolvePublicSiteUrl(input.configuredSiteUrl);
 }

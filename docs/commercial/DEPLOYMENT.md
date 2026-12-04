@@ -48,9 +48,11 @@ INTAKE_RETENTION_DAYS=365               # opcional; purge semanal de diario anti
 
 ## 2.1 Dominio canónico
 
-El origen público es `https://migajas.org`. `www.migajas.org` ya responde 308 hacia el ápice en Vercel. `migajas.vercel.app` pasa a responder 308 hacia el mismo camino y la misma query en `https://migajas.org` cuando este código llega a producción.
+El origen público es `https://migajas.org`. `www.migajas.org` ya responde 308 hacia el ápice en Vercel. Una navegación `GET` o `HEAD` a `migajas.vercel.app` pasa a responder 308 hacia el mismo camino y la misma query en `https://migajas.org` cuando este código llega a producción. `POST`, `PUT`, `PATCH` y `DELETE` se quedan en el alias: un 308 cruzado rompería la server action y no llevaría la cookie del host.
 
 No se redirige si la petición trae una cookie de sesión de Supabase (`sb-…-auth-token`, incluidos los trozos y `code-verifier`), ni en `/auth/callback` ni en `/api/cron/*`. Esas cookies son del host: no viajan a `migajas.org`. Una sesión abierta en `migajas.vercel.app` sigue siendo válida ahí; en el dominio canónico hay que volver a entrar. El progreso guardado en Supabase permanece en la cuenta. El progreso de invitado, el onboarding y el consentimiento de cookies que solo estén en el host antiguo no se copian.
+
+La recuperación de contraseña y el PKCE vuelven al host que guardó la cookie. Un formulario enviado en `migajas.org` usa `https://migajas.org/auth/callback`. Uno enviado en el alias usa `https://migajas.vercel.app/auth/callback`. Un enlace antiguo hacia `/auth/callback` del alias no se redirige, así el intercambio ocurre donde está el `code-verifier`. Google usa el origen de la página por la misma razón.
 
 El fragmento (`#…`) no llega al servidor y no se puede conservar.
 
@@ -59,8 +61,8 @@ Cambios manuales, fuera de este repositorio. No forman parte del despliegue auto
 1. Vercel → proyecto `migajas` → Production `NEXT_PUBLIC_SITE_URL` = `https://migajas.org`, sin barra final. Si el valor cambia, hace falta un redeploy: Next inserta `NEXT_PUBLIC_*` en el build.
 2. El mismo valor en Preview, o una URL de preview concreta. No dejes Preview en `https://migajas.vercel.app`.
 3. No hace falta tocar DNS ni el registro `www`: el 308 del ápice ya está en el dominio del proyecto. El alias `migajas.vercel.app` no admite el mismo redirect de dominio; lo hace la aplicación.
-4. Supabase Auth del proyecto `tqxxdajuguthwljzmqfe`: Site URL `https://migajas.org`. Allow list: `https://migajas.org/**`, `https://migajas.vercel.app/**` y `http://localhost:3000/**`. Mantén el host antiguo mientras queden enlaces de correo ya enviados. El callback de Google sigue siendo `https://tqxxdajuguthwljzmqfe.supabase.co/auth/v1/callback`.
-5. `node scripts/configure-auth-urls.mjs` solo imprime ese ajuste. `--apply` escribe en Auth de producción; no lanzarlo hasta confirmar el punto anterior.
+4. Supabase Auth del proyecto `tqxxdajuguthwljzmqfe`: Site URL `https://migajas.org`. La allow list tiene que incluir `https://migajas.org/**`, `https://migajas.vercel.app/**` y `http://localhost:3000/**`. Conserva el resto de entradas que sigan siendo legítimas. El callback de Google sigue siendo `https://tqxxdajuguthwljzmqfe.supabase.co/auth/v1/callback`.
+5. `node scripts/configure-auth-urls.mjs` solo imprime ese ajuste y no llama a Supabase. `--apply` lee la allow list actual, añade las URLs que falten y actualiza solo `site_url` y `uri_allow_list`. No lo lances hasta confirmar el punto anterior.
 6. No revoques sesiones ni usuarios. Quien ya tenía sesión en el alias de Vercel entra de nuevo en `https://migajas.org`.
 7. Search Console: propiedad `https://migajas.org` y envío de `https://migajas.org/sitemap.xml`.
 
