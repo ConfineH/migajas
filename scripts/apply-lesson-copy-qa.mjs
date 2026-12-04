@@ -48,7 +48,7 @@ patchStep("l1-lesson-4", "l1-lesson-4-s2", {
 });
 patchStep("l1-lesson-4", "l1-lesson-4-s3", {
   title: "Ejemplo hipotético de etiqueta",
-  body: "Etiqueta europea hipotética, por 100 g: hidratos de carbono 40 g y fibra 8 g. Si comes 100 g, cuentas 40 g, que son 4 raciones. No calcules 40 − 8. No es la ficha de ningún alimento del catálogo.",
+  body: "Etiqueta europea hipotética, por 100 g: hidratos de carbono 40 g y fibra 8 g. Si comes 100 g, cuentas 40 g de hidratos declarados. No calcules 40 − 8. No es la ficha de ningún alimento del catálogo.",
   foodId: undefined,
 });
 patchStep("l1-lesson-4", "l1-lesson-4-s4", {

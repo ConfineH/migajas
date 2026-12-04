@@ -147,33 +147,33 @@
     "id": "ex-l1-4-eu-label-carbs",
     "levelId": "nivel-1",
     "type": "multiple_choice",
-    "prompt": "Una etiqueta europea hipotética declara, por 100 g, 40 g de hidratos de carbono y 8 g de fibra. Comes 100 g. ¿Cuántas raciones cuentas?",
-    "explanation": "En esa etiqueta los 40 g ya no incluyen la fibra. 40 ÷ 10 = 4 raciones. Restar otra vez los 8 g daría 3,2 raciones y contaría la fibra dos veces. Es un ejemplo inventado, no un alimento del catálogo.",
+    "prompt": "Una etiqueta europea hipotética declara, por 100 g, 40 g de hidratos de carbono y 8 g de fibra. Comes 100 g. ¿Cuántos gramos de hidratos declarados cuentas?",
+    "explanation": "En esa etiqueta los 40 g ya no incluyen la fibra. Cuentas 40 g. Restar otra vez los 8 g dejaría 32 g. Es un ejemplo inventado, no un alimento del catálogo. Las raciones salen después, al dividir esos gramos entre la ración de tu país.",
     "difficulty": "Baja",
-    "correctAnswer": "4",
+    "correctAnswer": "40",
     "options": [
       {
         "id": "a",
-        "label": "3,2 raciones",
-        "value": "3.2",
+        "label": "32 g",
+        "value": "32",
         "isCorrect": false
       },
       {
         "id": "b",
-        "label": "4 raciones",
-        "value": "4",
+        "label": "40 g",
+        "value": "40",
         "isCorrect": true
       },
       {
         "id": "c",
-        "label": "4,8 raciones",
-        "value": "4.8",
+        "label": "48 g",
+        "value": "48",
         "isCorrect": false
       },
       {
         "id": "d",
-        "label": "0,8 raciones",
-        "value": "0.8",
+        "label": "8 g",
+        "value": "8",
         "isCorrect": false
       }
     ]
@@ -812,34 +812,34 @@
   {
     "id": "n1-ex10-eu-label",
     "levelId": "nivel-1",
-    "type": "count_rations",
-    "prompt": "Una etiqueta europea hipotética declara, por 100 g, 20 g de hidratos de carbono y 6 g de fibra. Comes 50 g. ¿Cuántas raciones cuentas?",
-    "explanation": "50 g son la mitad de 100 g, así que los hidratos declarados son 10 g. 10 ÷ 10 = 1 ración. La fibra de la etiqueta no se resta otra vez. Es un ejemplo inventado, no un alimento del catálogo.",
+    "type": "multiple_choice",
+    "prompt": "Una etiqueta europea hipotética declara, por 100 g, 20 g de hidratos de carbono y 6 g de fibra. Comes 50 g. ¿Cuántos gramos de hidratos declarados tiene esa porción?",
+    "explanation": "50 g son la mitad de 100 g, así que los hidratos declarados son 10 g. La fibra de la etiqueta no se resta otra vez. Es un ejemplo inventado, no un alimento del catálogo. Las raciones salen después, al dividir esos gramos entre la ración de tu país.",
     "difficulty": "Baja",
-    "correctAnswer": "1",
+    "correctAnswer": "10",
     "options": [
       {
         "id": "a",
-        "label": "0,7 raciones",
-        "value": "0.7",
+        "label": "7 g",
+        "value": "7",
         "isCorrect": false
       },
       {
         "id": "b",
-        "label": "1 ración",
-        "value": "1",
+        "label": "10 g",
+        "value": "10",
         "isCorrect": true
       },
       {
         "id": "c",
-        "label": "1,3 raciones",
-        "value": "1.3",
+        "label": "13 g",
+        "value": "13",
         "isCorrect": false
       },
       {
         "id": "d",
-        "label": "0,3 raciones",
-        "value": "0.3",
+        "label": "3 g",
+        "value": "3",
         "isCorrect": false
       }
     ]

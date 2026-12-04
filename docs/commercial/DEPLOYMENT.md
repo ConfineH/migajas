@@ -66,6 +66,19 @@ Cambios manuales, fuera de este repositorio. No forman parte del despliegue auto
 6. No revoques sesiones ni usuarios. Quien ya tenía sesión en el alias de Vercel entra de nuevo en `https://migajas.org`.
 7. Search Console: propiedad `https://migajas.org` y envío de `https://migajas.org/sitemap.xml`.
 
+## 2.2 Fibra y etiquetado europeo
+
+La aplicación en producción lee `lessons` y `level_exams` desde Supabase (`src/lib/content-server.ts`). El texto de cada pregunta vive en el paquete de la aplicación, no en esas tablas. Fusionar el código no cambia la lección que ve el alumno hasta que se aplique la migración.
+
+Lectura del 4 de diciembre de 2026, sin escribir nada: `l1-lesson-4` todavía dice que se puede restar la fibra y el paso del pan integral sigue enlazado a la ficha. El banco de `nivel-1` tiene 15 ids, sortea 5, y las dos listas coinciden; incluye `ex-l1-4-fiber-net-carbs` y `n1-ex10`. Hay 16 lecciones, 5 exámenes y 340 alimentos. `user_learning_state` tiene 4 filas y ninguna cita esas dos preguntas. Aun así la migración no reescribe intentos ni progreso.
+
+Orden, con autorización separada para la base de datos. No ejecutado en este cambio.
+
+1. Desplegar antes la aplicación. Así existen `ex-l1-4-eu-label-carbs` y `n1-ex10-eu-label`, y las preguntas antiguas siguen pudiendo resolverse.
+2. Aplicar solo `supabase/migrations/20261204193000_eu_label_fiber.sql`. No usar `npm run db:seed` ni `db:seed:remote`.
+3. Volver a leer la lección y el banco. El paso `l1-lesson-4-s3` no tiene ficha y cuenta 40 g declarados. El banco sigue en 15 ids y 5 preguntas, con los ids nuevos en el lugar de los antiguos. El resto de lecciones, alimentos, intentos y progreso no cambia.
+4. Si la migración se aplica antes del despliegue, la práctica apunta a un id que el paquete antiguo no tiene.
+
 ## 3. Vercel
 
 1. Importar repositorio.

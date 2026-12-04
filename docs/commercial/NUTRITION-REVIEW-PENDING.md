@@ -16,7 +16,7 @@ Puede contestar en el mismo documento, al lado de cada caso.
 
 ### Pan integral, 100 g
 
-El alumno ya no ve el pan integral como ejemplo de restar la fibra. La lección explica el etiquetado europeo: la línea de hidratos no incluye la fibra, así que no se descuenta otra vez. El ejemplo que ve es una etiqueta hipotética (40 g de hidratos y 8 g de fibra por 100 g, porción de 100 g, 4 raciones). No es una ficha del catálogo y no elige entre 43 g y 45 g.
+El alumno ya no ve el pan integral como ejemplo de restar la fibra. La lección explica el etiquetado europeo: la línea de hidratos no incluye la fibra, así que no se descuenta otra vez. El ejemplo que ve es una etiqueta hipotética (40 g de hidratos y 8 g de fibra por 100 g; se cuentan 40 g). No convierte esos gramos en raciones, porque España usa 10 g y República Dominicana 15 g. No es una ficha del catálogo y no elige entre 43 g y 45 g.
 
 Las dos preguntas antiguas siguen guardadas, fuera del examen, con la respuesta que tenían: 3,7 raciones si se restaba la fibra, y 4,5 raciones con los 45 g sin restar. Así un intento ya guardado no cambia de sentido. Las preguntas nuevas usan otras etiquetas hipotéticas.
 

@@ -22,7 +22,8 @@ describe("European label fiber rule", () => {
 
     expect(steps["l1-lesson-4-s2"]?.body).toMatch(/no incluye la fibra/i);
     expect(steps["l1-lesson-4-s3"]?.body).toMatch(/etiqueta europea hipotética/i);
-    expect(steps["l1-lesson-4-s3"]?.body).toMatch(/No calcules 40 − 8/);
+    expect(steps["l1-lesson-4-s3"]?.body).toMatch(/cuentas 40 g/);
+    expect(steps["l1-lesson-4-s3"]?.body).not.toMatch(/raciones/);
     expect(steps["l1-lesson-4-s3"]?.foodId).toBeUndefined();
     expect(steps["l1-lesson-4-s4"]?.body).toMatch(/no volvemos a descontar la fibra/i);
     expect(steps["l1-lesson-4-practice"]?.exerciseId).toBe(
@@ -45,14 +46,14 @@ describe("European label fiber rule", () => {
     const practice = getExerciseById("ex-l1-4-eu-label-carbs");
     expect(practice?.retired).not.toBe(true);
     expect(practice?.foodId).toBeUndefined();
-    expect(practice?.correctAnswer).toBe("4");
+    expect(practice?.correctAnswer).toBe("40");
     expect(practice?.prompt).toMatch(/etiqueta europea hipotética/i);
     expect(practice?.prompt).not.toMatch(/pan integral/i);
 
     const examQuestion = getExerciseById("n1-ex10-eu-label");
     expect(examQuestion?.retired).not.toBe(true);
     expect(examQuestion?.foodId).toBeUndefined();
-    expect(examQuestion?.correctAnswer).toBe("1");
+    expect(examQuestion?.correctAnswer).toBe("10");
     expect(examQuestion?.prompt).toMatch(/etiqueta europea hipotética/i);
 
     const visible = getExercisesForLevel("nivel-1").map((item) => item.id);
