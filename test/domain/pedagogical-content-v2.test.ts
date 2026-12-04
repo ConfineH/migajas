@@ -32,7 +32,7 @@ const LESSON_EXERCISE_IDS = [
   "ex-l1-1-basic-ration",
   "ex-l1-2-label-reading",
   "ex-l1-3-zero-carb-identify",
-  "ex-l1-4-fiber-net-carbs",
+  "ex-l1-4-eu-label-carbs",
   "ex-l1-5-fruit-bread-dairy",
   "ex-l2-1-rice-pasta-portions",
   "ex-l2-2-potato-sweet-potato",

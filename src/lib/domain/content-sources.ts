@@ -75,12 +75,12 @@ const CONTENT_SOURCES: ContentSource[] = [
   },
   {
     id: "migajas-fiber-policy",
-    title: "HC totales y fibra",
+    title: "Fibra en el etiquetado europeo",
     publisher: "Migajas",
     url: "/guia",
     scope: "methodology",
     summary:
-      "El curso enseña HC netos cuando la etiqueta lo permite, pero Migajas cuenta HC totales por defecto.",
+      "En el etiquetado europeo la fibra no forma parte de los hidratos declarados. Migajas no la descuenta otra vez. El ejemplo del curso es hipotético.",
     regionIds: ["es", "do"],
   },
   {

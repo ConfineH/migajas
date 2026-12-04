@@ -13,6 +13,7 @@
     "test:profile-lock:integration": "node scripts/user_profile_professional_lock.integration.cjs",
     "test:share-suspension": "node scripts/professional_share_suspension.test.cjs",
     "test:share-suspension:integration": "node scripts/professional_share_suspension.integration.cjs",
+    "test:eu-label-fiber": "node scripts/eu_label_fiber_migration.test.cjs",
     "test:watch": "vitest",
     "db:seed": "node scripts/generate-content-seed.mjs",
     "db:seed:remote": "node scripts/apply-remote-seed.mjs",
