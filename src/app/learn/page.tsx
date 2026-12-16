@@ -37,32 +37,32 @@ export default async function LearnPage() {
 
           {clinicalPrompt.show ? <ClinicalModePrompt /> : null}
 
+          <LearnAnimatedSection>
+            <CourseLevelList progress={progress} region={region} />
+          </LearnAnimatedSection>
+
           {freeMode ? (
-            <div className="callout-sage mb-6">
-              <p className="font-semibold text-foreground">Modo libre activo</p>
+            <div className="callout-sage mt-6">
+              <p className="font-semibold text-foreground">También puedes consultar</p>
               <p className="mt-1 text-pretty text-sm text-muted">
-                Puedes consultar el{" "}
+                El{" "}
                 <Link
                   href="/catalog"
                   className="font-semibold text-sage-strong underline-offset-2 hover:underline"
                 >
                   catálogo
                 </Link>{" "}
-                y la{" "}
+                y el{" "}
                 <Link
                   href="/levels"
                   className="font-semibold text-sage-strong underline-offset-2 hover:underline"
                 >
-                  práctica libre
+                  repaso libre
                 </Link>{" "}
-                cuando quieras.
+                están disponibles. El curso sigue en el nivel que te toca.
               </p>
             </div>
           ) : null}
-
-          <LearnAnimatedSection>
-            <CourseLevelList progress={progress} region={region} />
-          </LearnAnimatedSection>
         </AppPageLayout>
       </main>
     </>

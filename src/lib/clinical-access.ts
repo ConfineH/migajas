@@ -4,6 +4,7 @@ import {
   toGuidedProgress,
 } from "@/lib/domain/guided-flow";
 import {
+  CLINICAL_SURFACE_SUSPENDED,
   isClinicalFeatureEnabled,
   type UserProfile,
 } from "@/lib/domain/user-profile";
@@ -82,6 +83,7 @@ export async function requireClinicalAccess(): Promise<ClinicalAccessResult> {
 }
 
 export async function canShowDiaryLink(): Promise<boolean> {
+  if (CLINICAL_SURFACE_SUSPENDED) return false;
   const access = await requireClinicalAccess();
   return access.ok;
 }
@@ -90,6 +92,10 @@ export async function canShowClinicalPrompt(): Promise<{
   show: boolean;
   isAuthenticated: boolean;
 }> {
+  if (CLINICAL_SURFACE_SUSPENDED) {
+    return { show: false, isAuthenticated: false };
+  }
+
   const user = await getAuthUser();
   if (!user || !isClinicalFeatureEnabled()) {
     return { show: false, isAuthenticated: Boolean(user) };

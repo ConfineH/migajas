@@ -15,6 +15,7 @@ import { resolveProgress } from "@/lib/learning-state";
 import { getOnboardingState } from "@/lib/onboarding";
 import { getActiveRegion, getDefaultRegion } from "@/lib/region-server";
 import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { getUserProfile } from "@/lib/supabase/user-profile";
 
 import { buildPageMetadata, PUBLIC_PAGE_SEO } from "@/lib/domain/seo";
@@ -29,10 +30,11 @@ export default async function OnboardingPage({
   const { region: queryRegion } = await searchParams;
   const state = await getOnboardingState();
   const settingsMode = state?.completed === true;
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let user: { id: string } | null = null;
+  if (isSupabaseConfigured()) {
+    const supabase = await createClient();
+    user = (await supabase.auth.getUser()).data.user;
+  }
   const profile = user ? await getUserProfile(user.id) : null;
   const progress = await resolveProgress();
   const guidedProgress = toGuidedProgress(progress);

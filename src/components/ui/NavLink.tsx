@@ -16,7 +16,7 @@ export function NavLink({ href, children }: NavLinkProps) {
   return (
     <Link
       href={href}
-      className={`inline-flex items-center rounded-full px-3 py-1.5 transition-colors duration-200 ${
+      className={`inline-flex min-h-11 items-center rounded-full px-2 py-1.5 transition-colors duration-200 sm:px-3 ${
         active
           ? "font-semibold text-foreground"
           : "text-foreground/75 hover:text-foreground"

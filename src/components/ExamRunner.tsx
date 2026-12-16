@@ -7,14 +7,21 @@ import {
   exerciseTypeLabels,
   type Exercise,
 } from "@/lib/domain/exercises";
-import { PASS_THRESHOLD } from "@/lib/domain/progress";
-import { CONSULT_VISIT_COPY } from "@/lib/domain/professional-cycle";
+import {
+  JOURNEY_CHECK_ERROR,
+  JOURNEY_SAVE_ERROR,
+  examResultActions,
+  examResultSummary,
+  gradedAttemptResponse,
+  savedExamResponse,
+} from "@/lib/domain/educational-journey";
 
 interface ExamRunnerProps {
   exercises: Exercise[];
   levelId: string;
   levelName: string;
   nextLevelId?: string;
+  freeModeAlready?: boolean;
 }
 
 type Feedback = { isCorrect: boolean; explanation: string } | null;
@@ -24,6 +31,7 @@ export function ExamRunner({
   levelId,
   levelName,
   nextLevelId,
+  freeModeAlready = false,
 }: ExamRunnerProps) {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -32,7 +40,7 @@ export function ExamRunner({
   const [finished, setFinished] = useState(false);
   const [score, setScore] = useState({ correct: 0, total: 0 });
   const [passed, setPassed] = useState(false);
-  const [freeModeUnlocked, setFreeModeUnlocked] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const startTime = useRef<number | null>(null);
 
   const exercise = exercises[index];
@@ -48,39 +56,63 @@ export function ExamRunner({
     setSubmitting(true);
     const timeSpentMs = Date.now() - getStartTime();
 
-    const res = await fetch("/api/attempts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        exerciseId: exercise.id,
-        selectedAnswer: selected,
-        timeSpentMs,
-      }),
-    });
-    const data = await res.json();
-    setFeedback({ isCorrect: data.isCorrect, explanation: data.explanation });
-    setScore((s) => ({
-      correct: s.correct + (data.isCorrect ? 1 : 0),
-      total: s.total + 1,
-    }));
-    setSubmitting(false);
+    setSaveError(null);
+    try {
+      const res = await fetch("/api/attempts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          exerciseId: exercise.id,
+          selectedAnswer: selected,
+          timeSpentMs,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      const graded = gradedAttemptResponse(res.status, data);
+      if (!graded) {
+        setSaveError(JOURNEY_CHECK_ERROR);
+        return;
+      }
+      setFeedback(graded);
+      setScore((s) => ({
+        correct: s.correct + (graded.isCorrect ? 1 : 0),
+        total: s.total + 1,
+      }));
+    } catch {
+      setSaveError(JOURNEY_CHECK_ERROR);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
-  async function finishExam(correct: number, total: number) {
-    const res = await fetch("/api/progress", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ levelId, correctCount: correct, totalCount: total }),
-    });
-    const data = await res.json();
-    setPassed(data.completion.passed);
-    setFreeModeUnlocked(levelId === "nivel-1" && data.completion.passed);
-    setFinished(true);
+  async function finishExam() {
+    setSubmitting(true);
+    setSaveError(null);
+    try {
+      const res = await fetch("/api/progress", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ levelId }),
+      });
+      const data = await res.json().catch(() => null);
+      const saved = savedExamResponse(res.status, data);
+      if (!saved) {
+        setSaveError(JOURNEY_SAVE_ERROR);
+        return;
+      }
+      setScore({ correct: saved.correct, total: saved.total });
+      setPassed(saved.passed);
+      setFinished(true);
+    } catch {
+      setSaveError(JOURNEY_SAVE_ERROR);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function nextExercise() {
     if (index + 1 >= exercises.length) {
-      finishExam(score.correct, score.total);
+      void finishExam();
       return;
     }
     setIndex((i) => i + 1);
@@ -91,6 +123,12 @@ export function ExamRunner({
 
   if (finished) {
     const pct = Math.round((score.correct / score.total) * 100);
+    const actions = examResultActions({
+      passed,
+      levelId,
+      nextLevelId,
+      freeModeAlready: freeModeAlready || (levelId === "nivel-1" && passed),
+    });
     return (
       <div className="space-y-6 text-center">
         <div className={passed ? "callout-sage p-8" : "rounded-2xl bg-terracotta-soft/30 p-8"}>
@@ -104,40 +142,25 @@ export function ExamRunner({
           </p>
           <p className="mt-2 text-lg text-muted">{pct}% de aciertos</p>
           <p className="mt-4 text-sm font-medium text-foreground">
-            {passed
-              ? levelId === "nivel-1"
-                ? "Aprobado. Modo libre desbloqueado: catálogo y práctica libre."
-                : levelId === "nivel-5"
-                  ? "Enhorabuena. Has completado todo el curso guiado."
-                  : "Nivel aprobado. Puedes continuar al siguiente."
-              : `Necesitas al menos ${PASS_THRESHOLD}%. Repasa las lecciones e inténtalo de nuevo.`}
+            {examResultSummary({ passed, hasNextLevel: Boolean(nextLevelId) })}
           </p>
-          {passed ? (
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              {CONSULT_VISIT_COPY.examPassed(levelName)}
-            </p>
-          ) : null}
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-          {passed && freeModeUnlocked ? (
-            <>
-              <Button href="/catalog">Explorar catálogo</Button>
-              <Button href="/levels" variant="secondary">
-                Práctica libre
-              </Button>
-            </>
-          ) : null}
-          {passed && nextLevelId ? (
-            <Button href={`/learn/${nextLevelId}`}>Siguiente nivel</Button>
-          ) : null}
-          {!passed ? (
-            <Button href={`/learn/${levelId}`} variant="secondary">
-              Repasar curso
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+          {actions.map((action) => (
+            <Button
+              key={action.href}
+              href={action.href}
+              variant={
+                action.prominence === "primary"
+                  ? "primary"
+                  : action.prominence === "secondary"
+                    ? "secondary"
+                    : "ghost"
+              }
+            >
+              {action.label}
             </Button>
-          ) : null}
-          <Button href="/learn" variant="ghost">
-            Todos los niveles
-          </Button>
+          ))}
         </div>
       </div>
     );
@@ -164,22 +187,28 @@ export function ExamRunner({
           {exercise.prompt}
         </h2>
 
-        {!feedback ? (
-          <ul className="mt-6 space-y-3">
-            {exercise.options.map((option) => (
-              <li key={option.id}>
-                <button
-                  type="button"
-                  onClick={() => setSelected(option.value)}
-                  className={`choice-button ${
-                    selected === option.value ? "choice-button-selected" : ""
-                  }`}
-                >
-                  {option.label}
-                </button>
-              </li>
-            ))}
-          </ul>
+        <ul className="mt-6 space-y-3">
+          {exercise.options.map((option) => (
+            <li key={option.id}>
+              <button
+                type="button"
+                disabled={Boolean(feedback) || submitting}
+                aria-pressed={selected === option.value}
+                onClick={() => setSelected(option.value)}
+                className={`choice-button ${
+                  selected === option.value ? "choice-button-selected" : ""
+                }`}
+              >
+                {option.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        {saveError ? (
+          <p role="alert" className="mt-4 text-sm text-terracotta-dark">
+            {saveError}
+          </p>
         ) : null}
 
         {feedback ? (
@@ -195,6 +224,10 @@ export function ExamRunner({
             >
               {feedback.isCorrect ? "Correcto" : "Incorrecto"}
             </p>
+            <p className="mt-2 text-sm text-foreground">
+              Tu respuesta:{" "}
+              {exercise.options.find((option) => option.value === selected)?.label}
+            </p>
             <p className="mt-2 text-muted">{feedback.explanation}</p>
           </div>
         ) : null}
@@ -204,6 +237,7 @@ export function ExamRunner({
         {!feedback ? (
           <Button
             onClick={submitAnswer}
+            disabled={!selected || submitting}
             className={
               !selected || submitting ? "opacity-50 pointer-events-none" : ""
             }
@@ -211,8 +245,12 @@ export function ExamRunner({
             {submitting ? "Comprobando…" : "Comprobar"}
           </Button>
         ) : (
-          <Button onClick={nextExercise}>
-            {index + 1 >= exercises.length ? "Ver resultado" : "Siguiente"}
+          <Button onClick={nextExercise} disabled={submitting}>
+            {index + 1 >= exercises.length
+              ? submitting
+                ? "Guardando…"
+                : "Ver resultado"
+              : "Siguiente"}
           </Button>
         )}
       </div>

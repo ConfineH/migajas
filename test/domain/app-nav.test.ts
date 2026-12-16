@@ -22,9 +22,46 @@ describe("buildAppNavLinks", () => {
     expect(links.primary.map((link) => link.label)).toEqual([
       "Inicio",
       "Curso",
+      "Guía",
+      "Progreso",
+    ]);
+    expect(links.mobilePinned.map((link) => link.label)).toEqual([
+      "Curso",
+      "Guía",
       "Progreso",
     ]);
     expect(links.more.map((link) => link.label)).toContain("Configuración");
-    expect(links.more.map((link) => link.label)).toContain("Guía");
+    expect(links.more.map((link) => link.label)).not.toContain("Guía");
+    expect(links.primary.map((link) => link.href)).not.toContain("/diario");
+    expect(links.primary.map((link) => link.href)).not.toContain("/catalog");
+  });
+
+  it("keeps the catalog and the diary out of the course bar until each one is offered", () => {
+    const locked = buildAppNavLinks({
+      isLoggedIn: false,
+      courseStarted: true,
+      showGuide: true,
+      freeMode: false,
+      showDiary: false,
+    });
+    expect(locked.primary.map((link) => link.href)).toEqual([
+      "/learn",
+      "/guia",
+      "/progress",
+    ]);
+    expect(locked.more.map((link) => link.href)).not.toContain("/catalog");
+    expect(locked.more.map((link) => link.href)).not.toContain("/diario");
+
+    const open = buildAppNavLinks({
+      isLoggedIn: false,
+      courseStarted: true,
+      showGuide: true,
+      freeMode: true,
+      showDiary: true,
+    });
+    expect(open.primary.map((link) => link.href)).toContain("/diario");
+    expect(open.more.map((link) => link.href)).toEqual(
+      expect.arrayContaining(["/levels", "/catalog"]),
+    );
   });
 });

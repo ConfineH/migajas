@@ -3,8 +3,13 @@
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/Button";
-import { ProgressBar } from "@/components/ui/ProgressBar";
 import type { Exercise } from "@/lib/domain/exercises";
+import {
+  JOURNEY_CHECK_ERROR,
+  JOURNEY_SAVE_ERROR,
+  gradedAttemptResponse,
+  savedProgressResponse,
+} from "@/lib/domain/educational-journey";
 
 interface SingleExerciseProps {
   exercise: Exercise;
@@ -24,6 +29,7 @@ export function SingleExercise({
     explanation: string;
   } | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const startTime = useRef<number | null>(null);
 
   function getStartTime() {
@@ -34,41 +40,62 @@ export function SingleExercise({
   async function submit() {
     if (!selected) return;
     setSubmitting(true);
+    setSaveError(null);
     const timeSpentMs = Date.now() - getStartTime();
 
-    const res = await fetch("/api/attempts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        exerciseId: exercise.id,
-        selectedAnswer: selected,
-        timeSpentMs,
-      }),
-    });
-
-    const data = await res.json();
-    setFeedback({
-      isCorrect: Boolean(data.isCorrect),
-      explanation: data.explanation ?? exercise.explanation,
-    });
-    setSubmitting(false);
+    try {
+      const res = await fetch("/api/attempts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          exerciseId: exercise.id,
+          selectedAnswer: selected,
+          timeSpentMs,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      const graded = gradedAttemptResponse(res.status, data);
+      if (!graded) {
+        setSaveError(JOURNEY_CHECK_ERROR);
+        return;
+      }
+      setFeedback(graded);
+    } catch {
+      setSaveError(JOURNEY_CHECK_ERROR);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   async function completePractice() {
-    await fetch("/api/guided", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        action: "complete-practice",
-        id: practiceStepId,
-      }),
-    });
-    router.push(returnHref);
+    setSubmitting(true);
+    setSaveError(null);
+    try {
+      const res = await fetch("/api/guided", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "complete-practice",
+          id: practiceStepId,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!savedProgressResponse(res.status, data)) {
+        setSaveError(JOURNEY_SAVE_ERROR);
+        return;
+      }
+      router.push(returnHref);
+    } catch {
+      setSaveError(JOURNEY_SAVE_ERROR);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function retry() {
     setSelected(null);
     setFeedback(null);
+    setSaveError(null);
     startTime.current = null;
   }
 
@@ -83,22 +110,28 @@ export function SingleExercise({
           {exercise.prompt}
         </h2>
 
-        {!feedback ? (
-          <ul className="mt-6 space-y-3">
-            {exercise.options.map((option) => (
-              <li key={option.id}>
-                <button
-                  type="button"
-                  onClick={() => setSelected(option.value)}
-                  className={`choice-button ${
-                    selected === option.value ? "choice-button-selected" : ""
-                  }`}
-                >
-                  {option.label}
-                </button>
-              </li>
-            ))}
-          </ul>
+        <ul className="mt-6 space-y-3">
+          {exercise.options.map((option) => (
+            <li key={option.id}>
+              <button
+                type="button"
+                disabled={Boolean(feedback) || submitting}
+                aria-pressed={selected === option.value}
+                onClick={() => setSelected(option.value)}
+                className={`choice-button ${
+                  selected === option.value ? "choice-button-selected" : ""
+                }`}
+              >
+                {option.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        {saveError ? (
+          <p role="alert" className="mt-4 text-sm text-terracotta-dark">
+            {saveError}
+          </p>
         ) : null}
 
         {feedback ? (
@@ -114,6 +147,10 @@ export function SingleExercise({
             >
               {feedback.isCorrect ? "Correcto" : "Incorrecto"}
             </p>
+            <p className="mt-2 text-sm text-foreground">
+              Tu respuesta:{" "}
+              {exercise.options.find((option) => option.value === selected)?.label}
+            </p>
             <p className="mt-2 text-muted">{feedback.explanation}</p>
             {!feedback.isCorrect ? (
               <p className="mt-3 text-sm text-red-800">
@@ -128,12 +165,15 @@ export function SingleExercise({
         {!feedback ? (
           <Button
             onClick={submit}
+            disabled={!selected || submitting}
             className={!selected || submitting ? "opacity-50 pointer-events-none" : ""}
           >
-            Comprobar
+            {submitting ? "Comprobando…" : "Comprobar"}
           </Button>
         ) : feedback.isCorrect ? (
-          <Button onClick={completePractice}>Continuar el curso</Button>
+          <Button onClick={completePractice} disabled={submitting}>
+            {submitting ? "Guardando…" : "Continuar el curso"}
+          </Button>
         ) : (
           <Button onClick={retry} variant="secondary">
             Reintentar

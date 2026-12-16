@@ -41,20 +41,22 @@ export function NavBar({
       (link) => !mobilePinned.some((pinned) => pinned.href === link.href),
     ),
     ...moreLinks,
+    ...(user ? [] : [{ href: "/login", label: "Entrar" }]),
   ];
 
   return (
     <header className="relative z-10 bg-background/80 backdrop-blur-sm">
       <nav
-        className="mx-auto grid max-w-5xl grid-cols-[auto_1fr_auto] items-center gap-4 px-5 py-5 sm:px-8"
+        className="mx-auto grid max-w-5xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 py-3 sm:gap-4 sm:px-8 sm:py-5"
         aria-label="Principal"
       >
         <Link
           href={user ? "/inicio" : "/"}
+          aria-label="Migajas"
           className="flex items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-strong focus-visible:ring-offset-2"
         >
           <MigajasLogo variant="mark" size="sm" />
-          <span className="font-display text-2xl font-semibold text-foreground">
+          <span className="hidden font-display text-2xl font-semibold text-foreground sm:inline">
             Migajas
           </span>
         </Link>
@@ -70,15 +72,31 @@ export function NavBar({
           </li>
         </ul>
 
-        <div className="flex items-center justify-end gap-3 text-sm">
-          <ul className="flex items-center gap-0.5 md:hidden">
+        <div className="flex items-center justify-end gap-1 text-sm sm:gap-3">
+          <ul className="flex min-w-0 items-center md:hidden">
             {mobilePinned.map((link) => (
               <li key={link.href}>
                 <NavLink href={link.href}>{link.label}</NavLink>
               </li>
             ))}
             <li>
-              <NavMenu label="Más" items={mobileMoreItems} />
+              <NavMenu
+                label="Más"
+                items={mobileMoreItems}
+                footer={
+                  user ? (
+                    <form action={signOut}>
+                      <button
+                        type="submit"
+                        role="menuitem"
+                        className="block min-h-11 w-full px-4 py-3 text-left text-sm text-muted transition-colors hover:bg-sage-light/50"
+                      >
+                        Salir
+                      </button>
+                    </form>
+                  ) : null
+                }
+              />
             </li>
           </ul>
           {user ? (
@@ -89,7 +107,7 @@ export function NavBar({
               <form action={signOut}>
                 <button
                   type="submit"
-                  className="font-medium text-foreground/80 transition-colors hover:text-foreground"
+                  className="hidden min-h-11 items-center font-medium text-foreground/80 transition-colors hover:text-foreground sm:inline-flex"
                 >
                   Salir
                 </button>
@@ -98,7 +116,7 @@ export function NavBar({
           ) : (
             <Link
               href="/login"
-              className="font-medium text-foreground/80 transition-colors hover:text-foreground"
+              className="hidden min-h-11 items-center font-medium text-foreground/80 transition-colors hover:text-foreground sm:inline-flex"
             >
               Entrar
             </Link>

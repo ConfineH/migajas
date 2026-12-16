@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 interface NavMenuItem {
   href: string;
@@ -12,9 +12,10 @@ interface NavMenuItem {
 interface NavMenuProps {
   label: string;
   items: NavMenuItem[];
+  footer?: ReactNode;
 }
 
-export function NavMenu({ label, items }: NavMenuProps) {
+export function NavMenu({ label, items, footer = null }: NavMenuProps) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,7 +47,7 @@ export function NavMenu({ label, items }: NavMenuProps) {
     };
   }, []);
 
-  if (items.length === 0) return null;
+  if (items.length === 0 && !footer) return null;
 
   return (
     <div ref={containerRef} className="relative shrink-0">
@@ -56,7 +57,7 @@ export function NavMenu({ label, items }: NavMenuProps) {
         aria-controls={menuId}
         aria-haspopup="menu"
         onClick={() => setOpen((value) => !value)}
-        className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+        className={`inline-flex min-h-11 items-center gap-1 rounded-full px-2 py-1.5 text-sm font-medium transition-colors sm:px-3 ${
           active
             ? "font-semibold text-foreground"
             : "text-foreground/75 hover:text-foreground"
@@ -95,7 +96,7 @@ export function NavMenu({ label, items }: NavMenuProps) {
                   href={item.href}
                   role="menuitem"
                   onClick={() => setOpen(false)}
-                  className={`block px-4 py-2 text-sm transition-colors hover:bg-sage-light/50 ${
+                  className={`block min-h-11 px-4 py-3 text-sm transition-colors hover:bg-sage-light/50 ${
                     itemActive
                       ? "font-semibold text-foreground"
                       : "text-muted"
@@ -106,6 +107,7 @@ export function NavMenu({ label, items }: NavMenuProps) {
               </li>
             );
           })}
+          {footer ? <li role="none">{footer}</li> : null}
         </ul>
       )}
     </div>

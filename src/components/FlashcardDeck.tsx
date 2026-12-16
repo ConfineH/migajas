@@ -10,6 +10,10 @@ import {
   type LevelFlashcard,
 } from "@/lib/domain/level-flashcards";
 import type { EnrichedFoodItem } from "@/lib/domain/foods";
+import {
+  FLASHCARD_SAVE_ERROR,
+  savedProgressResponse,
+} from "@/lib/domain/educational-journey";
 
 interface FlashcardDeckProps {
   levelId: string;
@@ -73,6 +77,7 @@ export function FlashcardDeck({
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [finishing, setFinishing] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   const card = cards[index];
   const food = card ? foodsById[card.foodId] : undefined;
@@ -87,15 +92,27 @@ export function FlashcardDeck({
 
   async function finishSession() {
     setFinishing(true);
-    await fetch("/api/guided", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        action: "complete-flashcards",
-        id: levelId,
-      }),
-    });
-    router.push(returnHref);
+    setSaveError(null);
+    try {
+      const res = await fetch("/api/guided", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "complete-flashcards",
+          id: levelId,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!savedProgressResponse(res.status, data)) {
+        setSaveError(FLASHCARD_SAVE_ERROR);
+        return;
+      }
+      router.push(returnHref);
+    } catch {
+      setSaveError(FLASHCARD_SAVE_ERROR);
+    } finally {
+      setFinishing(false);
+    }
   }
 
   function nextCard() {
@@ -173,6 +190,12 @@ export function FlashcardDeck({
           className="h-full"
         />
       </div>
+
+      {saveError ? (
+        <p role="alert" className="text-center text-sm text-terracotta-dark">
+          {saveError}
+        </p>
+      ) : null}
 
       <div className="flex justify-center gap-3">
         {!revealed ? (

@@ -28,6 +28,7 @@ interface ReferenceGuideClientProps {
   tips: string[];
   sources: ContentSource[];
   initialTab?: TabId;
+  returnHref?: string | null;
 }
 
 export function ReferenceGuideClient({
@@ -39,6 +40,7 @@ export function ReferenceGuideClient({
   tips,
   sources,
   initialTab,
+  returnHref = null,
 }: ReferenceGuideClientProps) {
   const [tab, setTab] = useState<TabId>(initialTab ?? "reglas");
   const [carbsInput, setCarbsInput] = useState(String(exchangeUnitG));
@@ -60,6 +62,17 @@ export function ReferenceGuideClient({
 
   return (
     <div className="space-y-6">
+      {returnHref ? (
+        <p>
+          <Link
+            href={returnHref}
+            autoFocus
+            className="inline-flex min-h-11 items-center font-medium text-sage-strong underline-offset-2 hover:underline"
+          >
+            Volver a la lección
+          </Link>
+        </p>
+      ) : null}
       {freeMode ? (
         <div className="callout-sage text-sm text-foreground">
           El listado completo de alimentos está en el{" "}
