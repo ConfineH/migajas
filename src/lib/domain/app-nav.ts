@@ -26,6 +26,9 @@ export function buildAppNavLinks(input: {
     primary.push({ href: "/onboarding", label: "Empezar" });
   } else {
     primary.push({ href: "/learn", label: "Curso" });
+    if (input.showGuide) {
+      primary.push({ href: "/guia", label: "Guía" });
+    }
     if (input.showDiary) {
       primary.push({ href: "/diario", label: "Diario" });
     }
@@ -33,9 +36,6 @@ export function buildAppNavLinks(input: {
   }
 
   const more: AppNavLink[] = [];
-  if (input.courseStarted && input.showGuide) {
-    more.push({ href: "/guia", label: "Guía" });
-  }
   if (input.freeMode) {
     more.push(
       { href: "/levels", label: "Repaso libre" },
@@ -54,16 +54,11 @@ export function buildAppNavLinks(input: {
   }
 
   const mobilePinned = input.courseStarted
-    ? input.isLoggedIn
-      ? [
-          { href: "/inicio", label: "Inicio" },
-          { href: "/learn", label: "Curso" },
-          { href: "/progress", label: "Progreso" },
-        ]
-      : [
-          { href: "/learn", label: "Curso" },
-          { href: "/progress", label: "Progreso" },
-        ]
+    ? [
+        { href: "/learn", label: "Curso" },
+        ...(input.showGuide ? [{ href: "/guia", label: "Guía" }] : []),
+        { href: "/progress", label: "Progreso" },
+      ]
     : primary.filter((link) => link.href === "/onboarding" || link.href === "/inicio");
 
   return { primary, more, mobilePinned };

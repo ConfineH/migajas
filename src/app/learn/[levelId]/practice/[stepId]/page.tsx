@@ -2,9 +2,10 @@ import { notFound } from "next/navigation";
 import { AppNavBar } from "@/components/AppNavBar";
 import { SingleExercise } from "@/components/SingleExercise";
 import { AppPageLayout } from "@/components/layout/AppPageLayout";
+import { LearnSectionHeader } from "@/components/layout/LearnSectionHeader";
 import { getRegionalContentContext } from "@/lib/content-for-region";
-import { localizeExercise } from "@/lib/domain/content-localization";
-import { getLessonsForLevel } from "@/lib/domain/lessons";
+import { localizeExercise, localizeLesson } from "@/lib/domain/content-localization";
+import { getLessonForPracticeStep } from "@/lib/domain/guided-flow";
 import { getExerciseById, getLevelById } from "@/lib/domain/exercises";
 
 interface Props {
@@ -16,30 +17,29 @@ export default async function PracticePage({ params }: Props) {
   const level = getLevelById(levelId);
   if (!level) notFound();
 
-  const lessons = getLessonsForLevel(levelId);
-  let exerciseId: string | undefined;
-
-  for (const lesson of lessons) {
-    const step = lesson.steps.find((s) => s.id === stepId);
-    if (step?.exerciseId) {
-      exerciseId = step.exerciseId;
-      break;
-    }
-  }
-
-  if (!exerciseId) notFound();
+  const practice = getLessonForPracticeStep(stepId, levelId);
+  const exerciseId = practice?.step.exerciseId;
+  if (!practice || !exerciseId) notFound();
 
   const exercise = getExerciseById(exerciseId);
   if (!exercise) notFound();
 
   const { region, foods } = await getRegionalContentContext();
   const localizedExercise = localizeExercise(exercise, region, foods);
+  const localizedLesson = localizeLesson(practice.lesson, region, foods);
 
   return (
     <>
       <AppNavBar />
       <main className="flex flex-1 flex-col">
         <AppPageLayout>
+          <LearnSectionHeader
+            backHref={`/learn/${levelId}`}
+            backLabel="Volver al nivel"
+            eyebrow="Práctica"
+            title={localizedLesson.title}
+            description={level.name}
+          />
           <SingleExercise
             exercise={localizedExercise}
             practiceStepId={stepId}

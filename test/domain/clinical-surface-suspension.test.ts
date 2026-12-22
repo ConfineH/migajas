@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  canShowClinicalPrompt,
+  canShowDiaryLink,
+} from "@/lib/clinical-access";
+import {
   CLINICAL_SURFACE_SUSPENDED,
   clinicalSurfacePatchBlock,
   mergeCookieIntoProfile,
@@ -16,6 +20,14 @@ describe("clinical surface suspension", () => {
 
   it("keeps the suspension switch on for this pilot", () => {
     expect(CLINICAL_SURFACE_SUSPENDED).toBe(true);
+  });
+
+  it("does not offer the diary or a clinical prompt in the educational navigation", async () => {
+    expect(await canShowDiaryLink()).toBe(false);
+    await expect(canShowClinicalPrompt()).resolves.toEqual({
+      show: false,
+      isAuthenticated: false,
+    });
   });
 
   it("does not copy a cookie carb goal onto a new profile", () => {

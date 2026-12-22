@@ -6,6 +6,7 @@ import { getCatalogFoodsForCountry } from "@/lib/data/foods";
 import { getSourcesForRegion } from "@/lib/domain/content-sources";
 import { enrichFoods } from "@/lib/domain/foods";
 import { buildReferenceTips } from "@/lib/domain/reference-guide";
+import { parseLessonReturnPath } from "@/lib/domain/educational-journey";
 import { getFreeModeStatus } from "@/lib/free-mode";
 import { requireOnboarding } from "@/lib/onboarding";
 import { getActiveRegion } from "@/lib/region-server";
@@ -15,12 +16,13 @@ import { buildPageMetadata, PUBLIC_PAGE_SEO } from "@/lib/domain/seo";
 export const metadata = buildPageMetadata(PUBLIC_PAGE_SEO.guia);
 
 type Props = {
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; volver?: string }>;
 };
 
 export default async function ReferenceGuidePage({ searchParams }: Props) {
   await requireOnboarding();
-  const { tab } = await searchParams;
+  const { tab, volver } = await searchParams;
+  const returnHref = parseLessonReturnPath(volver);
   const [region, freeMode] = await Promise.all([
     getActiveRegion(),
     getFreeModeStatus(),
@@ -55,6 +57,7 @@ export default async function ReferenceGuidePage({ searchParams }: Props) {
             tips={buildReferenceTips(region.exchangeUnitG, region.name, region.id)}
             sources={sources}
             initialTab={tab === "fuentes" ? "fuentes" : undefined}
+            returnHref={returnHref}
           />
         </AppPageLayout>
       </main>

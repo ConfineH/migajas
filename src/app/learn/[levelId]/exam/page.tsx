@@ -16,10 +16,7 @@ import {
   hasCompletedFlashcards,
   isGuidedLevelUnlocked,
 } from "@/lib/domain/guided-flow";
-import {
-  getResumableExamSession,
-  normalizeExamConfig,
-} from "@/lib/domain/exam-session";
+import { getResumableExamSession } from "@/lib/domain/exam-session";
 
 interface Props {
   params: Promise<{ levelId: string }>;
@@ -68,7 +65,7 @@ export default async function ExamPage({ params, searchParams }: Props) {
   if (!exam) redirect(`/learn/${levelId}`);
 
   const forceNew = nuevo === "1";
-  let session = forceNew
+  const session = forceNew
     ? null
     : getResumableExamSession(stored.activeExamSessions, levelId);
 
@@ -76,7 +73,6 @@ export default async function ExamPage({ params, searchParams }: Props) {
     redirect(`/api/exam/start?levelId=${levelId}${forceNew ? "&nuevo=1" : ""}`);
   }
 
-  const config = normalizeExamConfig(exam);
   const { region, foods } = await getRegionalContentContext();
 
   const exercises = session.exerciseIds
@@ -142,13 +138,14 @@ export default async function ExamPage({ params, searchParams }: Props) {
             backLabel="Volver al nivel"
             eyebrow="Examen de nivel"
             title={exam.title}
-            description={`${exam.description} · ${exercises.length} preguntas en este intento · banco de ${config.poolExerciseIds.length}`}
+            description={`${exam.description} · ${exercises.length} preguntas`}
           />
           <ExamRunner
             exercises={exercises}
             levelId={levelId}
             levelName={level.name}
             nextLevelId={nextLevel?.id}
+            freeModeAlready={progress.freeModeUnlocked}
           />
         </AppPageLayout>
       </main>

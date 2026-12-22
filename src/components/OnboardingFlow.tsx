@@ -15,6 +15,10 @@ import {
   type RegionProfile,
 } from "@/lib/domain/regions";
 import { ONBOARDING_COPY } from "@/lib/domain/brand-positioning";
+import {
+  JOURNEY_SAVE_ERROR,
+  savedProgressResponse,
+} from "@/lib/domain/educational-journey";
 
 type StepId = "welcome" | "country" | "rations" | "clinical";
 
@@ -98,16 +102,27 @@ export function OnboardingFlow({
       return;
     }
 
-    await fetch("/api/onboarding", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        regionId: region.id,
-        guestMode,
-        completed: true,
-        ...(clinicalSurfaceSuspended ? {} : { daily_carb_goal_g: goal }),
-      }),
-    });
+    let onboardingResponse: Response;
+    try {
+      onboardingResponse = await fetch("/api/onboarding", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          regionId: region.id,
+          guestMode,
+          completed: true,
+          ...(clinicalSurfaceSuspended ? {} : { daily_carb_goal_g: goal }),
+        }),
+      });
+    } catch {
+      setSaveError(JOURNEY_SAVE_ERROR);
+      return;
+    }
+    const onboardingData = await onboardingResponse.json().catch(() => null);
+    if (!savedProgressResponse(onboardingResponse.status, onboardingData)) {
+      setSaveError(JOURNEY_SAVE_ERROR);
+      return;
+    }
 
     if (isAuthenticated) {
       if (!clinicalSurfaceSuspended && clinicalModeEnabled && !healthDataConsent) {
@@ -188,7 +203,7 @@ export function OnboardingFlow({
       )}
 
       {saveError ? (
-        <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {saveError}
         </p>
       ) : null}

@@ -5,15 +5,18 @@ import { AppPageLayout } from "@/components/layout/AppPageLayout";
 import { LearnSectionHeader } from "@/components/layout/LearnSectionHeader";
 import { getRegionalContentContext } from "@/lib/content-for-region";
 import { localizeLesson } from "@/lib/domain/content-localization";
-import { getLessonById, getPracticeSteps } from "@/lib/domain/lessons";
+import { getLessonById, getExplanationSteps, getPracticeSteps } from "@/lib/domain/lessons";
+import { parseLessonStepIndex } from "@/lib/domain/educational-journey";
 import { getLevelById } from "@/lib/domain/exercises";
 
 interface Props {
   params: Promise<{ levelId: string; id: string }>;
+  searchParams: Promise<{ paso?: string }>;
 }
 
-export default async function LessonPage({ params }: Props) {
+export default async function LessonPage({ params, searchParams }: Props) {
   const { levelId, id } = await params;
+  const { paso } = await searchParams;
   const level = getLevelById(levelId);
   const lesson = getLessonById(id);
   if (!level || !lesson || lesson.levelId !== levelId) notFound();
@@ -42,6 +45,11 @@ export default async function LessonPage({ params }: Props) {
             lesson={localizedLesson}
             nextHref={nextHref}
             exchangeUnitG={region.exchangeUnitG}
+            initialStepIndex={parseLessonStepIndex(
+              paso,
+              getExplanationSteps(localizedLesson).length,
+            )}
+            restoreFocus={paso !== undefined}
           />
         </AppPageLayout>
       </main>

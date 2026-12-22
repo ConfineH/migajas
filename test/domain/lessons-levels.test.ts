@@ -36,6 +36,7 @@ describe("isGuidedLevelUnlocked", () => {
   const empty: GuidedProgress = {
     completedLessons: [],
     completedPracticeSteps: [],
+    completedFlashcardLevels: [],
     levelCompletions: [],
     freeModeUnlocked: false,
   };

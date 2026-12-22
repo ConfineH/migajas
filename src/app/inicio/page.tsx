@@ -24,7 +24,6 @@ import {
   toGuidedProgress,
 } from "@/lib/domain/guided-flow";
 import { getFreeModeStatus } from "@/lib/free-mode";
-import { hasCompletedOnboarding } from "@/lib/onboarding";
 import { resolveProgress } from "@/lib/learning-state";
 import { getActiveRegion } from "@/lib/region-server";
 import { getAuthUser } from "@/lib/supabase/auth";
@@ -41,12 +40,11 @@ export default async function InicioPage() {
     redirect("/login?next=/inicio");
   }
 
-  const [stored, region, freeMode, showDiary, showGuide] = await Promise.all([
+  const [stored, region, freeMode, showDiary] = await Promise.all([
     resolveProgress(),
     getActiveRegion(),
     getFreeModeStatus(),
     canShowDiaryLink(),
-    hasCompletedOnboarding(),
   ]);
 
   const progress = toGuidedProgress(stored);
@@ -69,7 +67,6 @@ export default async function InicioPage() {
     ...(showDiary
       ? [{ href: "/diario", label: "Diario" } as const]
       : []),
-    ...(showGuide ? [{ href: "/guia", label: "Guía" } as const] : []),
     ...(freeMode || isFreeModeUnlocked(progress)
       ? ([
           { href: "/levels", label: "Repaso libre" },

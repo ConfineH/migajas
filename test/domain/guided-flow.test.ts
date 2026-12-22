@@ -130,6 +130,7 @@ describe("isFreeModeUnlocked", () => {
     expect(isFreeModeUnlocked({
       completedLessons: ["l1-lesson-1"],
       completedPracticeSteps: [],
+      completedFlashcardLevels: [],
       levelCompletions: [],
       freeModeUnlocked: false,
     })).toBe(false);
